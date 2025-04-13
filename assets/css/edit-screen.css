@@ -1,0 +1,21 @@
+.fsfw-self,
+.fsfw-embed {
+	padding: 10px 0;
+}
+
+.fsfw-variations label, .fsfw-variations input[type=radio] {
+	display: inline-block;
+	margin-bottom: 8px;
+}
+
+.fsfw-embed input[type=url] {
+	width: 100%;
+	display: block;
+	border-radius: 2px;
+	padding: 2px 7px;
+	color: rgba(0,0,0,0.8);
+}
+
+.remove-video {
+	margin-top: 6px;
+}
