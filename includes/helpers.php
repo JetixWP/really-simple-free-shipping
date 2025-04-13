@@ -5,15 +5,6 @@
 
 namespace FSFW;
 
-function get_video_aspect_ratios() {
-	return array(
-		'one-one'      => __( '1:1 (Default)', 'rsfvw' ),
-		'three-two'    => __( '3:2', 'rsfvw' ),
-		'four-three'   => __( '4:3', 'rsfvw' ),
-		'sixteen-nine' => __( '16:9', 'rsfvw' ),
-	);
-}
-
 /**
  * Get a list of allowed html elements.
  *

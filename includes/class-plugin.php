@@ -51,9 +51,9 @@ final class Plugin {
 		if ( is_null( self::$instance ) ) {
 			self::$instance = new self();
 			/**
-			 * RSFV loaded.
+			 * FSFW loaded.
 			 *
-			 * Fires when RSFV is fully loaded and instantiated.
+			 * Fires when FSFW is fully loaded and instantiated.
 			 *
 			 * @since 0.1.0
 			 */

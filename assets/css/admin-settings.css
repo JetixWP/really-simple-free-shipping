@@ -1,7 +1,7 @@
 :root {
-	--jwp-wtc__color-background: #edede9;
-	--jwp-wtc__color-brand: #588157;
-	--jwp-wtc__color-brand-light: #f1faee;
+	--jwp__color-background: #edede9;
+	--jwp__color-brand: #588157;
+	--jwp__color-brand-light: #f1faee;
 }
 
 body.jetixwp_page_fsfw-settings #wpcontent {
@@ -96,8 +96,8 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 }
 
 .fsfw-wrapper .nav-tab-active {
-	color: var(--jwp-wtc__color-brand);
-	border-color: var(--jwp-wtc__color-brand);
+	color: var(--jwp__color-brand);
+	border-color: var(--jwp__color-brand);
 }
 
 
@@ -247,8 +247,8 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 }
 
 .fsfw .form-table td.forminp-multi-checkbox input:checked + span > span {
-	background: var(--jwp-wtc__color-brand);
-	border-color: var(--jwp-wtc__color-brand);
+	background: var(--jwp__color-brand);
+	border-color: var(--jwp__color-brand);
 }
 
 .rfsv .form-table td.forminp-multi-checkbox input:checked + span > span:before {
@@ -336,7 +336,7 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 .fsfw .forminp-status .engine-active::before {
 	content: ' ';
 	display: inline-block;
-	background: var(--jwp-wtc__color-brand);
+	background: var(--jwp__color-brand);
 	width: 8px;
 	height: 8px;
 	border-radius: 100%;
@@ -367,7 +367,7 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 .fsfw div[class*="promo-"] .pro-tag {
 	padding: 3px 6px;
 	display: inline-block;
-	background: var(--jwp-wtc__color-brand);
+	background: var(--jwp__color-brand);
 	color: #fff;
 	font-size: 14px;
 	border-radius: 4px;
@@ -382,8 +382,8 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 .fsfw div[class*="promo-"] .pro-tag:focus,
 .fsfw div[class*="promo-"] .pro-tag:active {
 	background: transparent;
-	border-color: var(--jwp-wtc__color-brand);
-	color: var(--jwp-wtc__color-brand) !important;
+	border-color: var(--jwp__color-brand);
+	color: var(--jwp__color-brand) !important;
 	box-shadow: none;
 	outline: none;
 }
@@ -508,7 +508,7 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 
 .fsfw .button-primary,
 .fsfw .fsfw-button.button-primary {
-	background: var(--jwp-wtc__color-brand);
+	background: var(--jwp__color-brand);
 	color: #fff;
 	box-shadow: none;
 	outline: none;
@@ -520,14 +520,14 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 .fsfw .button-primary:focus,
 .fsfw .button-primary:hover {
 	background: transparent;
-	border-color: var(--jwp-wtc__color-brand);
-	color: var(--jwp-wtc__color-brand) !important;
+	border-color: var(--jwp__color-brand);
+	color: var(--jwp__color-brand) !important;
 	box-shadow: none;
 	outline: none;
 }
 
 .fsfw .tab-content a {
-	color: var(--jwp-wtc__color-brand);
+	color: var(--jwp__color-brand);
 }
 
 .fsfw a:hover,
