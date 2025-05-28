@@ -7,8 +7,6 @@
 
 namespace FSFW\Settings;
 
-use FSFW\Options;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -21,7 +19,7 @@ class General extends Settings_Page {
 	 */
 	public function __construct() {
 		$this->id    = 'general';
-		$this->label = __( 'General', 'free-shipping-for-woocommerce' );
+		$this->label = __( 'Selected Products', 'free-shipping-for-woocommerce' );
 
 		parent::__construct();
 	}
@@ -34,9 +32,49 @@ class General extends Settings_Page {
 	 * @return array
 	 */
 	public function get_settings( $current_section = '' ) {
-		$options = Options::get_instance();
+
+		// Assuming wc_get_products is available and working.
+		$products_full = wc_get_products(
+			array(
+				'limit' => -1, // Get all products.
+			)
+		);
+
+		$products_simple = array();
+
+		if ( ! empty( $products_full ) ) {
+			foreach ( $products_full as $product ) {
+				if ( is_a( $product, 'WC_Product' ) ) {
+					$products_simple[ $product->get_id() ] = '(type:' . esc_html( $product->get_type() ) . ') [id:' . esc_html( $product->get_id() ) . '] ' . esc_html( $product->get_name() );
+				}
+			}
+		}
 
 		$settings = array(
+			array(
+				'type' => 'title',
+			),
+			array(
+				'title' => esc_html__( 'Products', 'free-shipping-for-woocommerce' ),
+				'id'    => 'products',
+				'type'  => 'multiselect',
+				'options' => $products_simple,
+			),
+			array(
+				'type' => 'sectionend',
+			),
+			array(
+				'type' => 'title',
+			),
+			array(
+				'title' => esc_html__( 'Free Shipping Label at Cart/Checkout', 'free-shipping-for-woocommerce' ),
+				'id'    => 'free_shipping_label',
+				'type'  => 'textarea',
+				'default' => __( 'Free Shipping (Promo Item in Cart)', 'free-shipping-for-woocommerce' ),
+			),
+			array(
+				'type' => 'sectionend',
+			),
 		);
 
 		$settings = apply_filters(
