@@ -77,6 +77,7 @@ class Admin_Settings {
 		do_action( 'fsfw_settings_saved' );
 	}
 
+
 	/**
 	 * Add a message.
 	 *
@@ -437,7 +438,7 @@ class Admin_Settings {
 								name="<?php echo esc_attr( $value['id'] ); ?><?php echo ( 'multiselect' === $value['type'] ) ? '[]' : ''; ?>"
 								id="<?php echo esc_attr( $value['id'] ); ?>"
 								style="<?php echo esc_attr( $value['css'] ); ?>"
-								class="<?php echo esc_attr( $value['class'] ); ?>"
+								class="<?php echo esc_attr( $value['class'] ); ?> <?php echo ( 'multiselect' === $value['type'] ) ? 'fsfw-multi-select' : ''; ?>"
 								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
 								<?php echo 'multiselect' === $value['type'] ? 'multiple="multiple"' : ''; ?>
 								>
@@ -447,7 +448,7 @@ class Admin_Settings {
 									<option value="<?php echo esc_attr( $key ); ?>"
 										<?php
 
-										if ( is_array( $option_value ) ) {
+                                        if ( is_array( $option_value ) ) {
 											selected( in_array( (string) $key, $option_value, true ), true );
 										} else {
 											selected( $option_value, (string) $key );

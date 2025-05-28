@@ -186,6 +186,10 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 	transition: max-height 0.2s ease-out;
 }
 
+.fsfw .form-table td.forminp-textarea textarea {
+	width: 100%;
+}
+
 .fsfw .form-table td.forminp-multi-checkbox fieldset label {
 	padding-left: 0;
 }
@@ -281,6 +285,10 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 	grid-column-gap: 80px;
 	margin: 0;
 	padding: 0;
+}
+
+.forminp-multiselect .select2-container {
+	width: 100% !important;
 }
 
 .fsfw.uroles td.forminp-multi-checkbox ul {

@@ -95,6 +95,8 @@
 					$( collBtn[ i ] ).trigger( 'click' );
 				}
 			}
+
+			$( '.fsfw-multi-select' ).select2();
 		}
 	);
 }( jQuery, fsfw_settings_data ) );
