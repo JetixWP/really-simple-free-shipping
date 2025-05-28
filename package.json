@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "plugin-zip": "wp-scripts plugin-zip",
+    "plugin-zip": "composer install --no-dev && wp-scripts plugin-zip",
     "packages-update": "wp-scripts packages-update",
     "plugin-translate": "wp i18n make-pot . ./languages/free-shipping-for-woocommerce.pot"
   },
@@ -19,7 +19,7 @@
   },
   "homepage": "https://jetixwp.com/plugins/free-shipping-for-woocommerce",
   "devDependencies": {
-    "@wordpress/scripts": "^27.1.0"
+    "@wordpress/scripts": "^30.17.0"
   },
   "files": [
     "assets",

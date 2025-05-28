@@ -2,7 +2,7 @@
 Contributors: jetixwp, lushkant
 Requires at least: 6.0
 Requires PHP: 8.0
-Tested up to: 6.8
+Tested up to: 6.8.1
 Stable tag: 0.1.0
 WC requires at least: 6.0
 WC tested up to: 9.6
