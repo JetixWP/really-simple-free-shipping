@@ -99,6 +99,13 @@ final class Plugin {
 		require_once FSFW_PLUGIN_DIR . 'includes/helpers.php';
 		require_once FSFW_PLUGIN_DIR . 'includes/class-options.php';
 		require_once FSFW_PLUGIN_DIR . 'includes/Settings/class-register-settings.php';
+
+		// WooCommerce compatibility.
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+
+		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/class-shipping-rate-filter.php';
 	}
 
 	/**
