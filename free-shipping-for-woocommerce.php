@@ -43,26 +43,24 @@ if ( ! function_exists( 'fsfw_fs' ) ) {
 			// SDK is auto-loaded through composer
 			$fsfw_fs = fs_dynamic_init(
 				array(
-					'id'               => '18642',
-					'slug'             => 'free-shipping-for-woocommerce',
-					'premium_slug'     => 'free-shipping-for-woocommerce-pr',
-					'type'             => 'plugin',
-					'public_key'       => 'pk_56e5e0b8447887e50c1c46911d8e5',
-					'is_premium'       => true,
-					'is_premium_only'  => true,
-					'has_addons'       => false,
-					'has_paid_plans'   => true,
-					'is_org_compliant' => false,
-					'menu'             => array(
-						'slug'    => 'fsfw-settings',
-						'support' => false,
-						'contact' => false,
-						'account' => false,
-						'parent'  => array(
+					'id'                  => '18642',
+					'slug'                => 'free-shipping-for-woocommerce',
+					'type'                => 'plugin',
+					'public_key'          => 'pk_56e5e0b8447887e50c1c46911d8e5',
+					'is_premium'          => false,
+					'has_addons'          => false,
+					'has_paid_plans'      => false,
+					'menu'                => array(
+						'slug'           => 'fsfw-settings',
+						'contact'        => false,
+						'account'        => false,
+						'support'        => false,
+						'pricing'        => false,
+						'parent'         => array(
 							'slug' => 'jetixwp',
 						),
 					),
-				)
+				),
 			);
 		}
 
@@ -128,6 +126,11 @@ add_action(
 
 
 if ( ! function_exists( '_is_woocommerce_installed' ) ) {
+	/**
+	 * Check if WooCommerce is installed.
+	 *
+	 * @return bool
+	 */
 	function _is_woocommerce_installed() {
 		$installed_plugins = get_plugins();
 
