@@ -96,6 +96,10 @@
 				}
 			}
 
+			// Initialize WP Color Picker.
+			$( '.color-field' ).wpColorPicker();
+
+			// Initialize Select2.
 			$( '.fsfw-multi-select' ).select2();
 		}
 	);

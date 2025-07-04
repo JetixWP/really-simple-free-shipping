@@ -113,6 +113,10 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 	margin-top: -20px;
 }
 
+.fsfw .form-table {
+	table-layout: fixed;
+}
+
 .fsfw-wrapper .sidebar a {
 	outline: none;
 	box-shadow: none;
@@ -328,6 +332,44 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 	align-self: center;
 }
 
+.fsfw .forminp-color {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.fsfw .forminp-color .wp-picker-container {
+	position: relative;
+}
+
+.fsfw .forminp-color .wp-picker-container .wp-color-result {
+	margin-bottom: 0;
+}
+
+.fsfw .forminp-color .wp-picker-container.wp-picker-active .wp-picker-input-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.fsfw .forminp-color .wp-picker-container.wp-picker-active .wp-picker-holder {
+	position: absolute;
+	top: 40px;
+	z-index: 999;
+}
+
+.fsfw .forminp-color p {
+	margin: 0;
+}
+
+.fsfw .forminp-code input {
+	padding: 6px;
+	box-shadow: none;
+	color: rgba(0,0,0,0.8);
+	background-color: rgba(0,0,0,0.05);
+	border: 1px solid rgba(0,0,0,0.1);
+}
+
 .fsfw-enable-post-types + table.form-table,
 .fsfw-self-audio-controls + table.form-table,
 .fsfw-embed-audio-controls + table.form-table {
@@ -483,6 +525,7 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 	background: #fff;
 	border: 1px solid #dcdcdc;
 	padding: 5px 30px 25px;
+	margin-bottom: 20px;
 }
 
 
@@ -536,6 +579,19 @@ body.jetixwp_page_fsfw-settings #wpcontent {
 
 .fsfw .tab-content a {
 	color: var(--jwp__color-brand);
+}
+
+.fsfw .button.button-secondary {
+	border-color: var(--jwp__color-brand);
+}
+
+
+.fsfw .button.button-secondary:hover,
+.fsfw .button.button-secondary:focus,
+.fsfw .button.button-secondary:active {
+	background: var(--jwp__color-brand);
+	color: #fff;
+	border-color: var(--jwp__color-brand);
 }
 
 .fsfw a:hover,
