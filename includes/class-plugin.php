@@ -8,6 +8,8 @@
 namespace FSFW;
 
 use FSFW\Settings\Register_Settings;
+use FSFW\Shortcodes\Register_Shortcodes;
+use FSFW\WooCommerce\Init_Woo;
 
 /**
  * Class FSFW\Plugin.
@@ -33,6 +35,20 @@ final class Plugin {
 	 * @var Register_Settings;
 	 */
 	public $settings_manager;
+
+	/**
+	 * Shortcodes Manager.
+	 *
+	 * @var Register_Shortcodes;
+	 */
+	public $shortcodes_manager;
+
+	/**
+	 * WooCommerce Manager.
+	 *
+	 * @var Init_Woo;
+	 */
+	public $woocommerce_manager;
 
 	/**
 	 * Plugin constructor.
@@ -75,6 +91,12 @@ final class Plugin {
 		// Register Settings.
 		$this->settings_manager = new Register_Settings();
 
+		// Register WooCommerce.
+		$this->woocommerce_manager = new Init_Woo();
+
+		// Register Shortcodes.
+		$this->shortcodes_manager = new Register_Shortcodes();
+
 		// Register action links.
 		add_filter( 'network_admin_plugin_action_links_' . FSFW_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
 		add_filter( 'plugin_action_links_' . FSFW_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
@@ -99,13 +121,8 @@ final class Plugin {
 		require_once FSFW_PLUGIN_DIR . 'includes/helpers.php';
 		require_once FSFW_PLUGIN_DIR . 'includes/class-options.php';
 		require_once FSFW_PLUGIN_DIR . 'includes/Settings/class-register-settings.php';
-
-		// WooCommerce compatibility.
-		if ( ! class_exists( 'WooCommerce' ) ) {
-			return;
-		}
-
-		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/class-shipping-rate-filter.php';
+		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/class-init-woo.php';
+		require_once FSFW_PLUGIN_DIR . 'includes/Shortcodes/class-register-shortcodes.php';
 	}
 
 	/**

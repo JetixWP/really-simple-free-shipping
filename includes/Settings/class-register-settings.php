@@ -226,3 +226,15 @@ function fsfw_settings_get_option( $option_name, $default = '' ) {
 
 	return Admin_Settings::get_option( $option_name, $default );
 }
+
+/**
+	 * Sanitize the cost field.
+	 *
+	 * @clone WooCommerce.
+	 * @param string $value Unsanitized value.
+	 * @throws Exception Last error triggered.
+	 * @return string
+	 */
+function fsfw_settings_sanitize_cost( $value ) {
+	return \Automattic\WooCommerce\Utilities\NumberUtil::sanitize_cost_in_current_locale( $value );
+}

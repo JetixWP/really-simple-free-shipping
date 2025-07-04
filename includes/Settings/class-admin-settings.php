@@ -47,6 +47,9 @@ class Admin_Settings {
 			include_once FSFW_PLUGIN_DIR . 'includes/Settings/class-settings-page.php';
 
 			$settings[] = include 'Tabs/class-general.php';
+			$settings[] = include 'Tabs/class-progress-text.php';
+			$settings[] = include 'Tabs/class-progress-bar.php';
+			$settings[] = include 'Tabs/class-calculation.php';
 
 			$settings = apply_filters( 'fsfw_get_settings_pages', $settings );
 
@@ -126,7 +129,7 @@ class Admin_Settings {
 		// Enqueue styles.
 		wp_enqueue_style( 'fsfw_settings_select2', FSFW_PLUGIN_URL . 'assets/css/select2/select2' . $suffix . '.css', array(), filemtime( FSFW_PLUGIN_DIR . 'assets/css/select2/select2' . $suffix . '.css' ) );
 
-		wp_enqueue_style( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/css/admin-settings.css', array(), filemtime( FSFW_PLUGIN_DIR . 'assets/css/admin-settings.css' ) );
+		wp_enqueue_style( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/css/admin-settings.css', array( 'wp-color-picker' ), filemtime( FSFW_PLUGIN_DIR . 'assets/css/admin-settings.css' ) );
 
 		// Enqueue WP Media APIs.
 		wp_enqueue_media();
@@ -134,7 +137,7 @@ class Admin_Settings {
 		// Enqueue scripts.
 		wp_enqueue_script( 'fsfw_settings_select2', FSFW_PLUGIN_URL . 'assets/js/select2/select2' . $suffix . '.js', array( 'jquery' ), filemtime( FSFW_PLUGIN_DIR . 'assets/js/select2/select2' . $suffix . '.js' ), true );
 
-		wp_enqueue_script( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'fsfw_settings_select2' ), filemtime( FSFW_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
+		wp_enqueue_script( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'wp-color-picker', 'fsfw_settings_select2' ), filemtime( FSFW_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
 
 		do_action( 'fsfw_settings_after_scripts' );
 
@@ -406,8 +409,6 @@ class Admin_Settings {
 							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses( $tooltip_html, wp_kses_allowed_html() ); ?></label>
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-							<?php echo esc_html( $description ); ?>
-
 							<textarea
 								name="<?php echo esc_attr( $value['id'] ); ?>"
 								id="<?php echo esc_attr( $value['id'] ); ?>"
@@ -416,6 +417,8 @@ class Admin_Settings {
 								placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
 								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
 								><?php echo esc_textarea( $option_value ); ?></textarea>
+
+								<p class="description"><?php echo wp_kses_post( $description ); ?></span>
 						</td>
 					</tr>
 					<?php
@@ -425,9 +428,10 @@ class Admin_Settings {
 				case 'select':
 				case 'multiselect':
 					$option_value = $value['value'];
+					$section_class = $value['class'] ? 'section-' . sanitize_title( $value['class'] ) : '';
 
 					?>
-					<tr valign="top">
+					<tr valign="top" class="<?php echo esc_attr( $section_class ); ?>">
 						<?php if ( ! empty( $value['title'] ) ) { ?>
 						<th scope="row" class="titledesc">
 							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses( $tooltip_html, wp_kses_allowed_html() ); ?></label>
@@ -448,7 +452,7 @@ class Admin_Settings {
 									<option value="<?php echo esc_attr( $key ); ?>"
 										<?php
 
-                                        if ( is_array( $option_value ) ) {
+										if ( is_array( $option_value ) ) {
 											selected( in_array( (string) $key, $option_value, true ), true );
 										} else {
 											selected( $option_value, (string) $key );
@@ -562,18 +566,80 @@ class Admin_Settings {
 					<?php
 					break;
 
+				case 'color':
+					$option_value  = $value['value'];
+					$default_color = $value['default'];
+					$has_color_set = false;
+
+					if ( ! empty( $option_value ) && $option_value !== $default_color ) {
+						$has_color_set = true;
+					}
+					?>
+
+					<tr valign="top">
+						<?php if ( ! empty( $value['title'] ) ) { ?>
+						<th scope="row" class="titledesc">
+							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses( $tooltip_html, wp_kses_allowed_html() ); ?></label>
+						</th>
+						<?php } ?>
+						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>" colspan="2">
+							<input
+								name="<?php echo esc_attr( $value['id'] ); ?>"
+								id="<?php echo esc_attr( $value['id'] ); ?>"
+								style="<?php echo esc_attr( $value['css'] ); ?>"
+								type="text"
+								data-default-color="<?php echo esc_attr( $default_color ); ?>"
+								value="<?php echo $has_color_set ? esc_attr( $option_value ) : ''; ?>"
+								class="color-field <?php echo esc_attr( $value['class'] ); ?>"
+								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
+								/>
+						</td>
+					</tr>
+					<?php
+					break;
+				case 'promo-color':
+					$option_value  = $value['value'];
+					$default_color = $value['default'];
+					$has_color_set = false;
+
+					if ( ! empty( $option_value ) && $option_value !== $default_color ) {
+						$has_color_set = true;
+					}
+					?>
+
+					<tr valign="top">
+					<?php if ( ! empty( $value['title'] ) ) { ?>
+						<th scope="row" class="titledesc">
+							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses( $tooltip_html, wp_kses_allowed_html() ); ?></label>
+						</th>
+						<?php } ?>
+						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>" colspan="2">
+							<input
+								name="<?php echo esc_attr( $value['id'] ); ?>"
+								id="<?php echo esc_attr( $value['id'] ); ?>"
+								style="<?php echo esc_attr( $value['css'] ); ?>"
+								type="text"
+								data-default-color="<?php echo esc_attr( $default_color ); ?>"
+								value="<?php echo $has_color_set ? esc_attr( $option_value ) : ''; ?>"
+								class="color-field <?php echo esc_attr( $value['class'] ); ?>"
+								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
+								/>
+						</td>
+					</tr>
+					<?php
+					break;
+
 				// Radio inputs.
 				case 'radio':
 					$option_value = $value['value'];
-
+					$section_class = $value['class'] ? 'section-' . sanitize_title( $value['class'] ) : '';
 					?>
-					<tr valign="top">
+					<tr valign="top" class="<?php echo esc_attr( $section_class ); ?>">
 						<th scope="row" class="titledesc">
 							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses( $tooltip_html, wp_kses_allowed_html() ); ?></label>
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
 							<fieldset>
-								<?php echo esc_html( $description ); ?>
 								<ul>
 								<?php
 								foreach ( $value['options'] as $key => $val ) {
@@ -593,6 +659,7 @@ class Admin_Settings {
 								}
 								?>
 								</ul>
+								<?php echo wp_kses_post( $description ); ?>
 							</fieldset>
 						</td>
 					</tr>
@@ -699,8 +766,8 @@ class Admin_Settings {
 						<?php
 					}
 					break;
-				case 'status':
-					$current = $value['current'];
+				case 'code':
+					$has_copy = $value['has_copy'] ?? false;
 
 					?>
 					<tr valign="top">
@@ -708,15 +775,26 @@ class Admin_Settings {
 							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses( $tooltip_html, wp_kses_allowed_html() ); ?></label>
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-							<p
+							<input
 								id="<?php echo esc_attr( $value['id'] ); ?>"
 								style="<?php echo esc_attr( $value['css'] ); ?>"
 								class="<?php echo esc_attr( $value['class'] ); ?>"
-								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>>
-								<?php echo esc_attr( $current ); ?>
-								</p>
-								<?php echo esc_html( $description ); ?>
-						</td>
+								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
+								value="<?php echo esc_attr( $value['value'] ); ?>"
+								<?php if ( $value['disabled'] ) : ?>
+									disabled="disabled"
+								<?php endif; ?>
+								>
+								<?php if ( $has_copy ) : ?>
+									<button type="button" class="button copy-to-clipboard" data-clipboard-target="#<?php echo esc_attr( $value['id'] ); ?>">
+										<?php esc_html_e( 'Copy', 'free-shipping-for-woocommerce' ); ?>
+									</button>
+								<?php endif; ?>
+
+								<?php if ( $value['desc'] || $value['desc_tip'] ) : ?>
+									<p><?php echo wp_kses_post( $description ); ?></p>
+								<?php endif; ?>
+							</td>
 					</tr>
 					<?php
 					break;
