@@ -40,7 +40,7 @@ class ProgressBar extends Settings_Page {
 			),
 			array(
 				'type' => 'checkbox',
-				'id' => 'has-progress-bar',
+				'id' => 'progress_bar_enabled',
 				'title' => esc_html__( 'Enable Progress Bar', 'free-shipping-for-woocommerce' ),
 				'desc' => esc_html__( 'Enable progress bar for free shipping.', 'free-shipping-for-woocommerce' ),
 			),
