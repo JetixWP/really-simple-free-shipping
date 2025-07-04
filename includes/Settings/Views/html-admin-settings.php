@@ -90,12 +90,10 @@ if ( ! $tab_exists ) {
 
 					<div class="help-box">
 						<div>
-							<h3>🙋‍ Looking for plugin license or help?</h3>
+							<h3>🙋‍ Looking for help?</h3>
 						</div>
 
 						<div>
-							<a class="button button-secondary" href="<?php echo admin_url( 'admin.php?page=fsfw-settings-account' ); ?>">Account</a>
-
 							<a class="button button-secondary" href="<?php echo admin_url( 'admin.php?page=fsfw-settings-contact' ); ?>">Create a Support Request</a>
 						</div>
 					</div>
