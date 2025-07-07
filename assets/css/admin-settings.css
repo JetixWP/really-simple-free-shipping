@@ -8,6 +8,10 @@ body.jetixwp_page_rs-fsfw-settings #wpcontent {
 	padding-left: 0px;
 }
 
+body.jetixwp_page_rs-fsfw-settings #wpbody-content > .notice {
+	display: none;
+}
+
 .wrap.fsfw {
 	margin: 0;
 }

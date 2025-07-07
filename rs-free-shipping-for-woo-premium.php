@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Free Shipping for WooCommerce
+ * Plugin Name: Really Simple Free Shipping for WooCommerce
  * Plugin URI:  https://jetixwp.com/plugins/rs-free-shipping-for-woocommerce
  * Description: Set up free shipping for multiple or specific products in WooCommerce.
  * Version:     0.2.0
