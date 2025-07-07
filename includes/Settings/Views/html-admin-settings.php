@@ -15,7 +15,7 @@ $tab_exists        = isset( $tabs[ $current_tab ] ) || has_action( 'fsfw_section
 $current_tab_label = isset( $tabs[ $current_tab ] ) ? $tabs[ $current_tab ] : '';
 
 if ( ! $tab_exists ) {
-	wp_safe_redirect( admin_url( 'admin.php?page=free-shipping-for-woocommerce' ) );
+	wp_safe_redirect( admin_url( 'admin.php?page=rs-fsfw-settings' ) );
 	exit;
 }
 ?>
@@ -23,7 +23,7 @@ if ( ! $tab_exists ) {
 	<div class="plugin-header">
 		<div class="plugin-header-wrap">
 			<div class="plugin-info">
-				<h1 class="menu-title"><?php esc_html_e( 'Free Shipping for WooCommerce', 'free-shipping-for-woocommerce' ); ?></h1>
+				<h1 class="menu-title"><?php esc_html_e( 'Free Shipping for WooCommerce', 'rs-free-shipping-for-woo-premium' ); ?></h1>
 				<?php do_action( 'fsfw_extend_plugin_header' ); ?>
 				<div class="plugin-version">
 					<span>v<?php echo esc_html( FSFW_VERSION ); ?></span>
@@ -43,7 +43,7 @@ if ( ! $tab_exists ) {
 					<?php
 
 					foreach ( $tabs as $slug => $label ) {
-						echo '<a href="' . esc_html( admin_url( 'admin.php?page=fsfw-settings&tab=' . esc_attr( $slug ) ) ) . '" class="nav-tab ' . ( $current_tab === $slug ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
+						echo '<a href="' . esc_html( admin_url( 'admin.php?page=rs-fsfw-settings&tab=' . esc_attr( $slug ) ) ) . '" class="nav-tab ' . ( $current_tab === $slug ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
 					}
 
 					do_action( 'fsfw_settings_tabs' );
@@ -63,9 +63,9 @@ if ( ! $tab_exists ) {
 					?>
 					<p class="submit">
 						<?php if ( empty( $GLOBALS['hide_save_button'] ) ) : ?>
-							<button name="save" class="button-primary fsfw-save-button" type="submit" value="<?php esc_attr_e( 'Save changes', 'free-shipping-for-woocommerce' ); ?>"><?php esc_html_e( 'Save changes', 'free-shipping-for-woocommerce' ); ?></button>
+							<button name="save" class="button-primary fsfw-save-button" type="submit" value="<?php esc_attr_e( 'Save changes', 'rs-free-shipping-for-woo-premium' ); ?>"><?php esc_html_e( 'Save changes', 'rs-free-shipping-for-woo-premium' ); ?></button>
 						<?php endif; ?>
-						<?php wp_nonce_field( 'fsfw-settings' ); ?>
+						<?php wp_nonce_field( 'rs-fsfw-settings' ); ?>
 					</p>
 				</div>
 
@@ -90,11 +90,13 @@ if ( ! $tab_exists ) {
 
 					<div class="help-box">
 						<div>
-							<h3>🙋‍ Looking for help?</h3>
+							<h3>🙋‍ Looking for help or account info?</h3>
+
 						</div>
 
 						<div>
-							<a class="button button-secondary" href="<?php echo admin_url( 'admin.php?page=fsfw-settings-contact' ); ?>">Create a Support Request</a>
+							<a class="button button-secondary" href="<?php echo admin_url( 'admin.php?page=rs-fsfw-settings-account' ); ?>">Account</a>
+							<a class="button button-secondary" href="<?php echo admin_url( 'admin.php?page=rs-fsfw-settings-contact' ); ?>">Create a Support Request</a>
 						</div>
 					</div>
 

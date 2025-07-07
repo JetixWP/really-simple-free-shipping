@@ -26,8 +26,8 @@ class WC_Free_Shipping_Selected_Products extends WC_Shipping_Method {
 	public function __construct( $instance_id = 0 ) {
 		 $this->id                 = self::ID;
 		 $this->instance_id        = absint( $instance_id );
-		 $this->method_title       = __( '(JetixWP) Free Shipping – Selected Items', 'free-shipping-for-woocommerce' );
-		 $this->method_description = __( 'Free shipping when any selected product is in the cart, which can be set at JetixWP > Free Shipping for Woo.', 'free-shipping-for-woocommerce' );
+		 $this->method_title       = __( '(JetixWP) Free Shipping – Selected Items', 'rs-free-shipping-for-woo-premium' );
+		 $this->method_description = __( 'Free shipping when any selected product is in the cart, which can be set at JetixWP > Free Shipping for Woo.', 'rs-free-shipping-for-woo-premium' );
 		 $this->supports           = array(
 			 'shipping-zones',
 			 'instance-settings',
@@ -37,16 +37,16 @@ class WC_Free_Shipping_Selected_Products extends WC_Shipping_Method {
 		 // Define zone-instance settings fields.
 		 $this->instance_form_fields = array(
 			 'title' => array(
-				 'title'       => __( 'Method Title', 'free-shipping-for-woocommerce' ),
+				 'title'       => __( 'Method Title', 'rs-free-shipping-for-woo-premium' ),
 				 'type'        => 'text',
-				 'description' => __( 'Displayed during checkout', 'free-shipping-for-woocommerce' ),
-				 'default'     => __( 'Free Shipping (Selected Items)', 'free-shipping-for-woocommerce' ),
+				 'description' => __( 'Displayed during checkout', 'rs-free-shipping-for-woo-premium' ),
+				 'default'     => __( 'Free Shipping (Selected Items)', 'rs-free-shipping-for-woo-premium' ),
 			 ),
 			 'min_order_amount' => array(
-				 'title'       => __( 'Minimum Order Amount', 'free-shipping-for-woocommerce' ),
+				 'title'       => __( 'Minimum Order Amount', 'rs-free-shipping-for-woo-premium' ),
 				 'type'        => 'text',
 				 'class'       => 'wc-shipping-modal-price',
-				 'description' => __( 'Amount required for this method to be available. This option is used with "Selected Products with Minimum Cart Value" Setting at JetixWP > Free Shipping for Woo.', 'free-shipping-for-woocommerce' ),
+				 'description' => __( 'Amount required for this method to be available. This option is used with "Selected Products with Minimum Cart Value" Setting at JetixWP > Free Shipping for Woo.', 'rs-free-shipping-for-woo-premium' ),
 				 'default'     => '0',
 				 'desc_tip'    => true,
 				 'sanitize_callback' => 'fsfw_settings_sanitize_cost',

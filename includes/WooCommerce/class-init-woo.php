@@ -39,7 +39,11 @@ class Init_Woo {
 	 * Register includes.
 	 */
 	public function register_includes() {
+		// Helper functions.
 		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/helper-functions.php';
+
+		// Front-end classes.
+		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/Front/class-progress-bar.php';
 	}
 
 	/**

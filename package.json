@@ -1,23 +1,23 @@
 {
-  "name": "free-shipping-for-woocommerce",
-  "version": "0.1.0",
+  "name": "rs-free-shipping-for-woo-premium",
+  "version": "0.2.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "plugin-zip": "composer install --no-dev && wp-scripts plugin-zip",
     "packages-update": "wp-scripts packages-update",
-    "plugin-translate": "wp i18n make-pot . ./languages/free-shipping-for-woocommerce.pot"
+    "plugin-translate": "wp i18n make-pot . ./languages/rs-free-shipping-for-woo-premium.pot"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jetixwp/free-shipping-for-woocommerce.git"
+    "url": "git+https://github.com/jetixwp/rs-free-shipping-for-woo-premium.git"
   },
   "author": "JetixWP",
   "license": "GPL-3.0-only",
   "bugs": {
-    "url": "https://github.com/jetixwp/free-shipping-for-woocommerce/issues"
+    "url": "https://github.com/jetixwp/rs-free-shipping-for-woo-premium/issues"
   },
-  "homepage": "https://jetixwp.com/plugins/free-shipping-for-woocommerce",
+  "homepage": "https://jetixwp.com/plugins/rs-free-shipping-for-woo-premium",
   "devDependencies": {
     "@wordpress/scripts": "^30.17.0"
   },
@@ -27,6 +27,6 @@
     "vendor",
     "languages",
     "readme.txt",
-    "free-shipping-for-woocommerce.php"
+    "rs-free-shipping-for-woo-premium.php"
   ]
 }

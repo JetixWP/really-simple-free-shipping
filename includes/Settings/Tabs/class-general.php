@@ -19,7 +19,7 @@ class General extends Settings_Page {
 	 */
 	public function __construct() {
 		$this->id    = 'general';
-		$this->label = __( 'Selected Products', 'free-shipping-for-woocommerce' );
+		$this->label = __( 'Selected Products', 'rs-free-shipping-for-woo-premium' );
 
 		parent::__construct();
 	}
@@ -53,31 +53,31 @@ class General extends Settings_Page {
 		$settings = array(
 			array(
 				'type' => 'title',
-				'title' => esc_html__( 'Selected Products', 'free-shipping-for-woocommerce' ),
+				'title' => esc_html__( 'Selected Products', 'rs-free-shipping-for-woo-premium' ),
 				'desc' => 'Selected Products requires "Free Shipping - Selected Products" shipping method to be added in your WooCommerce > Shipping > Shipping Zones.',
 			),
 			array(
-				'title'   => esc_html__( 'Method', 'free-shipping-for-woocommerce' ),
+				'title'   => esc_html__( 'Method', 'rs-free-shipping-for-woo-premium' ),
 				'id'      => 'selected_products_method',
 				'type'    => 'radio',
 				'default' => 'selected-products-with-minimum',
 				'desc'    => esc_html__(
 					'Minimum cart value can bet set via two places either the "Free Shipping - Selected Products" shipping method inside Shipping Zones or here via "Calculation" tab > "Override Min Cart Value".',
-					'free-shipping-for-woocommerce'
+					'rs-free-shipping-for-woo-premium'
 				),
 				'options' => array(
 					'selected-products-with-minimum' => esc_html__(
 						'Selected Products with Minimum Cart Value',
-						'free-shipping-for-woocommerce'
+						'rs-free-shipping-for-woo-premium'
 					),
 					'selected-products-without-minimum' => esc_html__(
 						'Selected Products without Minimum Cart Value',
-						'free-shipping-for-woocommerce'
+						'rs-free-shipping-for-woo-premium'
 					),
 				),
 			),
 			array(
-				'title' => esc_html__( 'Products', 'free-shipping-for-woocommerce' ),
+				'title' => esc_html__( 'Products', 'rs-free-shipping-for-woo-premium' ),
 				'id'    => 'selected_products',
 				'type'  => 'multiselect',
 				'options' => $products_simple,

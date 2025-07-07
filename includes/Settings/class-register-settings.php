@@ -31,7 +31,7 @@ class Register_Settings {
 
 		add_action( 'init', array( $this, 'create_options' ) );
 
-		add_action( 'load-settings_page_fsfw-settings', array( $this, 'cleanup_plugin_settings_page' ) );
+		add_action( 'load-settings_page_rs-fsfw-settings', array( $this, 'cleanup_plugin_settings_page' ) );
 	}
 
 	/**
@@ -59,8 +59,8 @@ class Register_Settings {
 
 		if ( ! isset( $admin_page_hooks['jetixwp'] ) ) {
 			add_menu_page(
-				_x( 'JetixWP Plugins', 'Page title', 'free-shipping-for-woocommerce' ),
-				_x( 'JetixWP', 'Menu title', 'free-shipping-for-woocommerce' ),
+				_x( 'JetixWP Plugins', 'Page title', 'rs-free-shipping-for-woo-premium' ),
+				_x( 'JetixWP', 'Menu title', 'rs-free-shipping-for-woo-premium' ),
 				'manage_options',
 				$primary_slug,
 				'__return_null',
@@ -71,10 +71,10 @@ class Register_Settings {
 
 		add_submenu_page(
 			$primary_slug,
-			__( 'Free Shipping for WooCommerce Settings', 'free-shipping-for-woocommerce' ),
-			__( 'Free Shipping for WooCommerce', 'free-shipping-for-woocommerce' ),
+			__( 'Free Shipping for WooCommerce Settings', 'rs-free-shipping-for-woo-premium' ),
+			__( 'Free Shipping for WooCommerce', 'rs-free-shipping-for-woo-premium' ),
 			'manage_options',
-			'fsfw-settings',
+			'rs-fsfw-settings',
 			array( $this, 'settings_page' )
 		);
 
@@ -133,7 +133,7 @@ class Register_Settings {
 		global $current_tab, $current_section;
 
 		// We should only save on the settings page.
-		if ( ! is_admin() || ! isset( $_GET['page'] ) || 'fsfw-settings' !== $_GET['page'] ) {
+		if ( ! is_admin() || ! isset( $_GET['page'] ) || 'rs-fsfw-settings' !== $_GET['page'] ) {
 			return;
 		}
 
@@ -146,7 +146,7 @@ class Register_Settings {
 		$nonce           = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
 		// Save settings if data has been posted.
-		if ( wp_verify_nonce( $nonce, 'fsfw-settings' ) ) {
+		if ( wp_verify_nonce( $nonce, 'rs-fsfw-settings' ) ) {
 			if ( '' !== $current_section && apply_filters( "fsfw_save_settings_{$current_tab}_{$current_section}", ! empty( $_POST['save'] ) ) ) {
 				Admin_Settings::save();
 			} elseif ( '' === $current_section && apply_filters( "fsfw_save_settings_{$current_tab}", ! empty( $_POST['save'] ) || isset( $_POST['fsfw-license_activate'] ) ) ) {
@@ -228,13 +228,13 @@ function fsfw_settings_get_option( $option_name, $default = '' ) {
 }
 
 /**
-	 * Sanitize the cost field.
-	 *
-	 * @clone WooCommerce.
-	 * @param string $value Unsanitized value.
-	 * @throws Exception Last error triggered.
-	 * @return string
-	 */
+ * Sanitize the cost field.
+ *
+ * @clone WooCommerce.
+ * @param string $value Unsanitized value.
+ * @throws Exception Last error triggered.
+ * @return string
+ */
 function fsfw_settings_sanitize_cost( $value ) {
 	return \Automattic\WooCommerce\Utilities\NumberUtil::sanitize_cost_in_current_locale( $value );
 }

@@ -12,6 +12,7 @@ use function FSFW\WooCommerce\get_cart_total;
 use function FSFW\WooCommerce\get_minimum_free_shipping_amount;
 use function WC;
 use function wc_price;
+use function FSFW\get_allowed_html;
 
 /**
  * Class Progress_Text_Shortcode.
@@ -54,6 +55,12 @@ class Progress_Text_Shortcode {
 		// Get options.
 		$options = Options::get_instance();
 
+		// Get progress text enabled.
+		$progress_text_enabled = $options->get( 'progress_text_enabled', false );
+		if ( ! $progress_text_enabled ) {
+			return '';
+		}
+
 		// Get cart.
 		$cart = WC()->cart->get_cart();
 
@@ -71,8 +78,8 @@ class Progress_Text_Shortcode {
 		$goal_reached = false;
 
 		// Text/content to display.
-		$goal_counter_content = $options->get( 'progress_text_goal_counter_content', __( '{goal_counter} left for free-shipping goal!', 'free-shipping-for-woocommerce' ) );
-		$free_shipping_available_content = $options->get( 'progress_text_free_shipping_available_content', __( 'Yayy! Free Shipping is now available!', 'free-shipping-for-woocommerce' ) );
+		$goal_counter_content = $options->get( 'progress_text_goal_counter_content', __( '{goal_counter} left for free-shipping goal!', 'rs-free-shipping-for-woo-premium' ) );
+		$free_shipping_available_content = $options->get( 'progress_text_free_shipping_available_content', __( 'Yayy! Free Shipping is now available!', 'rs-free-shipping-for-woo-premium' ) );
 
 		// Check minimum order amount.
 		$minimum_free_shipping_amount = get_minimum_free_shipping_amount();
@@ -80,19 +87,30 @@ class Progress_Text_Shortcode {
 		if ( $minimum_free_shipping_amount['minimum'] > 0 ) {
 			$cart_value = get_cart_total( $options->get( 'calculation_cart_total_method', 'cart_subtotal' ) );
 
-			if ( $cart_value < $minimum_free_shipping_amount['minimum'] ) {
+			// Placeholder variables.
+			$goal_counter = $minimum_free_shipping_amount['minimum'] - $cart_value;
+			$goal_total   = $minimum_free_shipping_amount['minimum'];
+			$current_cart_total = $cart_value;
 
-				// Placeholder variables.
-				$goal_counter = $minimum_free_shipping_amount['minimum'] - $cart_value;
-				$goal_total   = $minimum_free_shipping_amount['minimum'];
-				$current_cart_total = $cart_value;
+			if ( $cart_value < $minimum_free_shipping_amount['minimum'] ) {
 
 				// Replace placeholders.
 				$goal_counter_content = str_replace( array( '{goal_counter}', '{goal_total}', '{current_cart_total}' ), array( wc_price( $goal_counter ), wc_price( $goal_total ), wc_price( $current_cart_total ) ), $goal_counter_content );
 
+				if ( str_contains( $goal_counter_content, '{progress_bar}' ) ) {
+					$goal_counter_content = str_replace( '{progress_bar}', do_shortcode( '[fsfw_mini_progress_bar]' ), $goal_counter_content );
+				}
+
 				$progress_text = $goal_counter_content;
 			} elseif ( $cart_value >= $minimum_free_shipping_amount['minimum'] ) {
 				$goal_reached = true;
+
+				$free_shipping_available_content = str_replace( array( '{goal_counter}', '{goal_total}', '{current_cart_total}' ), array( wc_price( $goal_counter ), wc_price( $goal_total ), wc_price( $current_cart_total ) ), $free_shipping_available_content );
+
+				if ( str_contains( $free_shipping_available_content, '{progress_bar}' ) ) {
+					$free_shipping_available_content = str_replace( '{progress_bar}', do_shortcode( '[fsfw_mini_progress_bar]' ), $free_shipping_available_content );
+				}
+
 				$progress_text = $free_shipping_available_content;
 			}
 		}
@@ -131,7 +149,9 @@ class Progress_Text_Shortcode {
 			$progress_text = '';
 		}
 
-		return '<div class="fsfw-progress-text"><p>' . wp_kses_post( $progress_text ) . '</p></div>';
+		$allowed_html = get_allowed_html();
+
+		return '<div class="fsfw-progress-text"><p>' . wp_kses( $progress_text, $allowed_html ) . '</p></div>';
 	}
 }
 

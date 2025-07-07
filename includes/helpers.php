@@ -6,53 +6,34 @@
 namespace FSFW;
 
 /**
- * Get a list of allowed html elements.
+ * Get allowed HTML tags for progress text.
  *
- * @return array Allowed html elements.
+ * @return array
  */
 function get_allowed_html() {
 	return array(
-		'video'  => array(
-			'src'                  => array(),
-			'style'                => array(),
-			'loop'                 => array(),
-			'muted'                => array(),
-			'autopictureinpicture' => array(),
-			'autoplay'             => array(),
-			'controls'             => array(),
+		'p' => array(
+			'class' => true,
+			'style' => true,
 		),
-		'input'  => array(
-			'type'        => array(),
-			'id'          => array(),
-			'name'        => array(),
-			'value'       => array(),
-			'placeholder' => array(),
-			'checked'     => array(),
+		'span' => array(
+			'class' => true,
 		),
-		'select' => array(
-			'id'   => array(),
-			'name' => array(),
+		'a' => array(
+			'class' => true,
+			'href' => true,
+			'target' => true,
 		),
-		'option' => array(
-			'value'    => array(),
-			'selected' => array(),
+		'img' => array(
+			'src' => true,
+			'alt' => true,
+			'class' => true,
 		),
-		'label'  => array(
-			'for' => array(),
+		'br' => array(),
+		'div' => array(
+			'class' => true,
+			'style' => true,
 		),
-		'div'    => array(
-			'class' => array(),
-		),
-		'a'      => array(
-			'href'  => array(),
-			'class' => array(),
-			'style' => array(),
-		),
-		'p'      => array(),
-		'span'   => array(),
-		'br'     => array(),
-		'i'      => array(),
-		'strong' => array(),
-		'style'  => array(),
+		'style' => array(),
 	);
 }

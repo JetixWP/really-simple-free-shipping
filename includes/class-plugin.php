@@ -109,7 +109,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_plugin_textdomain() {
-		load_plugin_textdomain( 'free-shipping-for-woocommerce', false, dirname( FSFW_PLUGIN_BASE ) . '/languages/' );
+		load_plugin_textdomain( 'rs-free-shipping-for-woo-premium', false, dirname( FSFW_PLUGIN_BASE ) . '/languages/' );
 	}
 
 	/**
@@ -133,11 +133,11 @@ final class Plugin {
 	 * @return array
 	 */
 	public function filter_plugin_action_links( array $actions ) {
-		$settings_url = admin_url( 'admin.php?page=fsfw-settings' );
+		$settings_url = admin_url( 'admin.php?page=rs-fsfw-settings' );
 
 		return array_merge(
 			array(
-				'settings' => "<a href='{$settings_url}'>" . esc_html__( 'Settings', 'free-shipping-for-woocommerce' ) . '</a>',
+				'settings' => "<a href='{$settings_url}'>" . esc_html__( 'Settings', 'rs-free-shipping-for-woo-premium' ) . '</a>',
 			),
 			$actions
 		);

@@ -65,14 +65,14 @@ class Admin_Settings {
 	public static function save() {
 		global $current_tab;
 
-		check_admin_referer( 'fsfw-settings' );
+		check_admin_referer( 'rs-fsfw-settings' );
 
 		// Trigger actions.
 		do_action( 'fsfw_settings_save_' . $current_tab );
 		do_action( 'fsfw_update_options_' . $current_tab );
 		do_action( 'fsfw_update_options' );
 
-		self::add_message( __( 'Your settings have been saved.', 'free-shipping-for-woocommerce' ) );
+		self::add_message( __( 'Your settings have been saved.', 'rs-free-shipping-for-woo-premium' ) );
 
 		// Clear any unwanted data and flush rules.
 		update_option( 'fsfw_queue_flush_rewrite_rules', 'yes' );
@@ -145,9 +145,9 @@ class Admin_Settings {
 			'fsfw_settings',
 			'fsfw_settings_data',
 			array(
-				'i18n_nav_warning'  => __( 'The changes you made will be lost if you navigate away from this page.', 'free-shipping-for-woocommerce' ),
-				'uploader_title'    => __( 'Select Thumbnail Image', 'free-shipping-for-woocommerce' ),
-				'uploader_btn_text' => __( 'Use this image', 'free-shipping-for-woocommerce' ),
+				'i18n_nav_warning'  => __( 'The changes you made will be lost if you navigate away from this page.', 'rs-free-shipping-for-woo-premium' ),
+				'uploader_title'    => __( 'Select Thumbnail Image', 'rs-free-shipping-for-woo-premium' ),
+				'uploader_btn_text' => __( 'Use this image', 'rs-free-shipping-for-woo-premium' ),
 			)
 		);
 
@@ -274,8 +274,8 @@ class Admin_Settings {
 			$tooltip_html      = $field_description['tooltip_html'];
 
 			$allowed_html_tags = self::get_settings_allowed_html();
-			$pro_tag_html      = '<span class="pro-tag">' . esc_html__( 'Pro', 'free-shipping-for-woocommerce' ) . '</span>';
-			$pro_link_html     = '<a href="' . esc_url( FSFW_PLUGIN_PRO_URL . '/?utm_source=plugin&utm_medium=referral&utm_campaign=settings' ) . '" target="_blank">' . esc_html__( 'Checkout Pro now', 'free-shipping-for-woocommerce' ) . '</a>';
+			$pro_tag_html      = '<span class="pro-tag">' . esc_html__( 'Pro', 'rs-free-shipping-for-woo-premium' ) . '</span>';
+			$pro_link_html     = '<a href="' . esc_url( FSFW_PLUGIN_PRO_URL . '/?utm_source=plugin&utm_medium=referral&utm_campaign=settings' ) . '" target="_blank">' . esc_html__( 'Checkout Pro now', 'rs-free-shipping-for-woo-premium' ) . '</a>';
 
 			// Switch based on type.
 			switch ( $value['type'] ) {
@@ -341,7 +341,7 @@ class Admin_Settings {
 					}
 					if ( ! empty( $value['title'] ) ) {
 						echo '<a href="' . esc_url( FSFW_PLUGIN_PRO_URL . '/?utm_source=plugin&utm_medium=referral&utm_campaign=settings' ) . '" target="_blank">';
-						echo '<h2 id="' . esc_attr( sanitize_title( $value['id'] ) ) . '-content-title"><span class="pro-tag">' . esc_html__( 'Pro', 'free-shipping-for-woocommerce' ) . '</span>' . esc_html( $value['title'] ) . '</h2></a>';
+						echo '<h2 id="' . esc_attr( sanitize_title( $value['id'] ) ) . '-content-title"><span class="pro-tag">' . esc_html__( 'Pro', 'rs-free-shipping-for-woo-premium' ) . '</span>' . esc_html( $value['title'] ) . '</h2></a>';
 					}
 					if ( ! empty( $value['desc'] ) ) {
 						echo '<p id="' . esc_attr( sanitize_title( $value['id'] ) ) . '-content-desc">' . wp_kses_post( $value['desc'] ) . '</p>';
@@ -498,7 +498,7 @@ class Admin_Settings {
 							}
 							?>
 									</select> <?php echo wp_kses_post( $description ); ?>
-									<a href="<?php echo esc_url( FSFW_PLUGIN_PRO_URL . '/?utm_source=plugin&utm_medium=referral&utm_campaign=settings' ); ?>" target="_blank"><?php echo esc_html__( 'Checkout Pro now', 'free-shipping-for-woocommerce' ); ?></a>
+									<a href="<?php echo esc_url( FSFW_PLUGIN_PRO_URL . '/?utm_source=plugin&utm_medium=referral&utm_campaign=settings' ); ?>" target="_blank"><?php echo esc_html__( 'Checkout Pro now', 'rs-free-shipping-for-woo-premium' ); ?></a>
 								</td>
 							</tr>
 								<?php
@@ -529,8 +529,8 @@ class Admin_Settings {
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
 							<img class="<?php echo esc_attr( $value['type'] ); ?>" id="<?php echo esc_attr( $value['type'] ) . '-' . esc_attr( $value['id'] ); ?>" src="<?php echo esc_url( $image_url ); ?>" />
-							<a href="#" class="fsfw-upload-image-btn" data-element-id="<?php echo esc_attr( $value['type'] ) . '-' . esc_attr( $value['id'] ); ?>"><?php esc_html_e( 'Change Image', 'free-shipping-for-woocommerce' ); ?></a>
-							<a href="#" class="fsfw-remove-image-btn" data-default-image="<?php echo esc_url( $default_image ); ?>" style="display:<?php echo esc_attr( $display ); ?>;"><?php esc_html_e( 'Revert to Default', 'free-shipping-for-woocommerce' ); ?></a>
+							<a href="#" class="fsfw-upload-image-btn" data-element-id="<?php echo esc_attr( $value['type'] ) . '-' . esc_attr( $value['id'] ); ?>"><?php esc_html_e( 'Change Image', 'rs-free-shipping-for-woo-premium' ); ?></a>
+							<a href="#" class="fsfw-remove-image-btn" data-default-image="<?php echo esc_url( $default_image ); ?>" style="display:<?php echo esc_attr( $display ); ?>;"><?php esc_html_e( 'Revert to Default', 'rs-free-shipping-for-woo-premium' ); ?></a>
 							<input
 								name="<?php echo esc_attr( $value['id'] ); ?>"
 								id="<?php echo esc_attr( $value['id'] ); ?>"
@@ -589,7 +589,7 @@ class Admin_Settings {
 								style="<?php echo esc_attr( $value['css'] ); ?>"
 								type="text"
 								data-default-color="<?php echo esc_attr( $default_color ); ?>"
-								value="<?php echo $has_color_set ? esc_attr( $option_value ) : ''; ?>"
+								value="<?php echo $has_color_set ? esc_attr( $option_value ) : esc_attr( $default_color ); ?>"
 								class="color-field <?php echo esc_attr( $value['class'] ); ?>"
 								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
 								/>
@@ -684,7 +684,7 @@ class Admin_Settings {
 												<?php checked( isset( $option_value[ $key ] ) ? $option_value[ $key ] : 0, true ); ?>
 											/>
 											<span>
-												<span><?php esc_html_e( 'Toggle', 'free-shipping-for-woocommerce' ); ?></span>
+												<span><?php esc_html_e( 'Toggle', 'rs-free-shipping-for-woo-premium' ); ?></span>
 											</span>
 											<p><?php echo esc_html( $val ); ?></p>
 										</label>
@@ -749,7 +749,7 @@ class Admin_Settings {
 								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
 							/> <?php echo esc_html( $description ); ?>
 							<?php if ( $value['switch'] ) { ?>
-								<span><?php esc_html_e( 'Toggle', 'free-shipping-for-woocommerce' ); ?></span>
+								<span><?php esc_html_e( 'Toggle', 'rs-free-shipping-for-woo-premium' ); ?></span>
 							<?php } ?>
 						</label> <?php echo wp_kses( $tooltip_html, wp_kses_allowed_html() ); ?>
 					<?php
@@ -787,7 +787,7 @@ class Admin_Settings {
 								>
 								<?php if ( $has_copy ) : ?>
 									<button type="button" class="button copy-to-clipboard" data-clipboard-target="#<?php echo esc_attr( $value['id'] ); ?>">
-										<?php esc_html_e( 'Copy', 'free-shipping-for-woocommerce' ); ?>
+										<?php esc_html_e( 'Copy', 'rs-free-shipping-for-woo-premium' ); ?>
 									</button>
 								<?php endif; ?>
 
@@ -920,7 +920,7 @@ class Admin_Settings {
 	 */
 	public static function save_fields( $options ) {
 		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
-		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'fsfw-settings' ) ) {
+		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'rs-fsfw-settings' ) ) {
 			return false;
 		}
 
