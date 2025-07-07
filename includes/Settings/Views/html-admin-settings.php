@@ -23,7 +23,8 @@ if ( ! $tab_exists ) {
 	<div class="plugin-header">
 		<div class="plugin-header-wrap">
 			<div class="plugin-info">
-				<h1 class="menu-title"><?php esc_html_e( 'Free Shipping for WooCommerce', 'rs-free-shipping-for-woo-premium' ); ?></h1>
+				<h1 class="menu-title"><?php esc_html_e( 'Really Simple Free Shipping for WooCommerce', 'rs-free-shipping-for-woo-premium' ); ?></h1>
+				<span class="fsfw-premium" style="padding:3px 6px;color:#fff;background-color:#588157;border-radius:4px;">Premium</span>
 				<?php do_action( 'fsfw_extend_plugin_header' ); ?>
 				<div class="plugin-version">
 					<span>v<?php echo esc_html( FSFW_VERSION ); ?></span>
@@ -83,7 +84,7 @@ if ( ! $tab_exists ) {
 							<a class="button button-primary" href="https://jetixwp.com/plugins?utm_campaign=settings-sidebar&utm_source=fsfw-plugin" target="_blank">✨ View all Plugins</a>
 						</div>
 						<div>
-							<p><em>Thank you for using FSFW again, you are not just any supporter but truly the founders of our small but mighty product agency.</em></p>
+							<p><em>Thank you for using our Free Shipping addon for WooCommerce again, you are not just any supporter but truly the founders of our small but mighty product agency.</em></p>
 							<p><strong>Krishna</strong>, Founder and Lead Developer at JetixWP</p>
 						</div>
 					</div>

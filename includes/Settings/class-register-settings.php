@@ -71,8 +71,8 @@ class Register_Settings {
 
 		add_submenu_page(
 			$primary_slug,
-			__( 'Free Shipping for WooCommerce Settings', 'rs-free-shipping-for-woo-premium' ),
-			__( 'Free Shipping for WooCommerce', 'rs-free-shipping-for-woo-premium' ),
+			__( 'Really Simple Free Shipping for Woo Settings', 'rs-free-shipping-for-woo-premium' ),
+			__( 'RS Free Shipping', 'rs-free-shipping-for-woo-premium' ),
 			'manage_options',
 			'rs-fsfw-settings',
 			array( $this, 'settings_page' )

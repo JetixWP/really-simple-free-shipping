@@ -1,11 +1,11 @@
-=== Free Shipping for WooCommerce ===
+=== Really Simple Free Shipping for WooCommerce ===
 Contributors: jetixwp, lushkant
 Requires at least: 6.0
 Requires PHP: 8.0
 Tested up to: 6.8.1
 Stable tag: 0.2.0
-WC requires at least: 6.0
-WC tested up to: 10
+WC requires at least: 7.0
+WC tested up to: 10.0
 Tags: shipping, woocommerce, free shipping, product shipping
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
