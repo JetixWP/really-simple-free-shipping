@@ -1,0 +1,394 @@
+# Copyright (C) 2025 JetixWP Plugins
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: Free Shipping for WooCommerce 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free-shipping-for-woo\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-07-07T13:55:20+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.10.0\n"
+"X-Domain: rs-free-shipping-for-woo-premium\n"
+
+#. Plugin Name of the plugin
+#: rs-free-shipping-for-woo-premium.php
+#: includes/Settings/class-register-settings.php:75
+#: includes/Settings/Views/html-admin-settings.php:26
+msgid "Free Shipping for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: rs-free-shipping-for-woo-premium.php
+msgid "https://jetixwp.com/plugins/rs-free-shipping-for-woocommerce"
+msgstr ""
+
+#. Description of the plugin
+#: rs-free-shipping-for-woo-premium.php
+msgid "Set up free shipping for multiple or specific products in WooCommerce."
+msgstr ""
+
+#. Author of the plugin
+#: rs-free-shipping-for-woo-premium.php
+msgid "JetixWP Plugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: rs-free-shipping-for-woo-premium.php
+msgid "https://jetixwp.com"
+msgstr ""
+
+#: includes/class-plugin.php:140
+msgid "Settings"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:75
+msgid "Your settings have been saved."
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:148
+msgid "The changes you made will be lost if you navigate away from this page."
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:149
+msgid "Select Thumbnail Image"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:150
+msgid "Use this image"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:277
+#: includes/Settings/class-admin-settings.php:344
+msgid "Pro"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:278
+#: includes/Settings/class-admin-settings.php:501
+msgid "Checkout Pro now"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:532
+msgid "Change Image"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:533
+msgid "Revert to Default"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:687
+#: includes/Settings/class-admin-settings.php:752
+msgid "Toggle"
+msgstr ""
+
+#: includes/Settings/class-admin-settings.php:790
+msgid "Copy"
+msgstr ""
+
+#: includes/Settings/class-register-settings.php:62
+msgctxt "Page title"
+msgid "JetixWP Plugins"
+msgstr ""
+
+#: includes/Settings/class-register-settings.php:63
+msgctxt "Menu title"
+msgid "JetixWP"
+msgstr ""
+
+#: includes/Settings/class-register-settings.php:74
+msgid "Free Shipping for WooCommerce Settings"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:22
+msgid "Calculation & More"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:41
+msgid "Calculation"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:44
+msgid "Cart total method"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:49
+msgid "Cart total"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:50
+msgid "Cart displayed subtotal"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:51
+msgid "Cart contents total"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:57
+msgid "Exclude Shipping"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:58
+msgid "Exclude shipping cost at cart total calculation."
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:64
+msgid "Exclude Shipping Taxes"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:65
+msgid "Exclude shipping tax cost at cart total calculation."
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:71
+msgid "Exclude Discounts"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:72
+msgid "Exclude any discounts at cart total calculation."
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:78
+msgid "Override Min Cart Value"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:79
+#: includes/Settings/Tabs/class-calculation.php:86
+msgid "Manually set the minimum cart value for free shipping and progress bars."
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:85
+msgid "Manual Min Cart Value"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:92
+msgid "Check Other Free Shipping Methods"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:93
+msgid "Checks for other available free shipping methods and uses them if available."
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:101
+#: includes/Settings/Tabs/class-calculation.php:106
+msgid "Hide Other Shipping Methods"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:107
+msgid "Hide other shipping methods when free shipping is reached."
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:113
+msgid "Show Only these Shipping Methods"
+msgstr ""
+
+#: includes/Settings/Tabs/class-calculation.php:114
+msgid "Select the shipping methods to show when free shipping is reached. Works when \"Hide Other Shipping Methods\" is enabled."
+msgstr ""
+
+#: includes/Settings/Tabs/class-general.php:22
+#: includes/Settings/Tabs/class-general.php:56
+msgid "Selected Products"
+msgstr ""
+
+#: includes/Settings/Tabs/class-general.php:60
+msgid "Method"
+msgstr ""
+
+#: includes/Settings/Tabs/class-general.php:64
+msgid "Minimum cart value can bet set via two places either the \"Free Shipping - Selected Products\" shipping method inside Shipping Zones or here via \"Calculation\" tab > \"Override Min Cart Value\"."
+msgstr ""
+
+#: includes/Settings/Tabs/class-general.php:69
+msgid "Selected Products with Minimum Cart Value"
+msgstr ""
+
+#: includes/Settings/Tabs/class-general.php:73
+msgid "Selected Products without Minimum Cart Value"
+msgstr ""
+
+#: includes/Settings/Tabs/class-general.php:80
+msgid "Products"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:22
+#: includes/Settings/Tabs/class-progress-bar.php:39
+msgid "Progress Bar"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:44
+msgid "Enable Progress Bar"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:45
+msgid "Enable progress bar for free shipping."
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:50
+#: includes/Settings/Tabs/class-progress-text.php:50
+msgid "Shortcode"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:60
+msgid "Design"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:64
+msgid "Bar Background Color"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:70
+msgid "Bar Progress Color"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:76
+msgid "Text/Content Color"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:86
+msgid "Progress Bar Content"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:94
+#: includes/Settings/Tabs/class-progress-text.php:69
+msgid "Goal Counter Content"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:97
+#: includes/Settings/Tabs/class-progress-text.php:72
+#: includes/Shortcodes/class-progress-bar-shortcode.php:237
+#: includes/Shortcodes/class-progress-text-shortcode.php:81
+msgid "{goal_counter} left for free-shipping goal!"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:100
+#: includes/Settings/Tabs/class-progress-text.php:75
+msgid "Free Shipping Available Content"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:103
+#: includes/Settings/Tabs/class-progress-text.php:78
+#: includes/Shortcodes/class-progress-bar-shortcode.php:238
+#: includes/Shortcodes/class-progress-text-shortcode.php:82
+msgid "Yayy! Free Shipping is now available!"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:110
+#: includes/Settings/Tabs/class-progress-text.php:85
+msgid "Toggles"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:115
+msgid "Show Sticky Progress Bar"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:116
+msgid "Show the sticky progress bar globally."
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:122
+msgid "Show Bar When Cart is Empty"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:123
+msgid "Show progress bar when cart is empty."
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:129
+msgid "Show Bar When Goal is Reached"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:130
+msgid "Show progress bar when goal is reached."
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:136
+msgid "Show Text at Progress Bar"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-bar.php:137
+msgid "Show text at progress bar."
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:22
+#: includes/Settings/Tabs/class-progress-text.php:39
+msgid "Progress Text"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:44
+msgid "Enable Progress Text"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:45
+msgid "Enable progress text for free shipping."
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:60
+msgid "Notice Content"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:90
+msgid "Show when Cart is Empty"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:91
+msgid "Show progress text even if cart is empty."
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:97
+msgid "Show when Goal is Reached"
+msgstr ""
+
+#: includes/Settings/Tabs/class-progress-text.php:98
+msgid "Show progress text even after free shipping is available."
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings.php:66
+msgid "Save changes"
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:29
+msgid "(JetixWP) Free Shipping – Selected Items"
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:30
+msgid "Free shipping when any selected product is in the cart, which can be set at JetixWP > Free Shipping for Woo."
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:40
+msgid "Method Title"
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:42
+msgid "Displayed during checkout"
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:43
+msgid "Free Shipping (Selected Items)"
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:46
+msgid "Minimum Order Amount"
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:49
+msgid "Amount required for this method to be available. This option is used with \"Selected Products with Minimum Cart Value\" Setting at JetixWP > Free Shipping for Woo."
+msgstr ""
+
+#: rs-free-shipping-for-woo-premium.php:97
+msgid "Free Shipping for WooCommerce is not working because you need to activate the WooCommerce plugin."
+msgstr ""
+
+#: rs-free-shipping-for-woo-premium.php:98
+msgid "Activate WooCommerce Now"
+msgstr ""
+
+#: rs-free-shipping-for-woo-premium.php:106
+msgid "Free Shipping for WooCommerce is not working because you need to install the WooCommerce plugin."
+msgstr ""
+
+#: rs-free-shipping-for-woo-premium.php:107
+msgid "Install WooCommerce Now"
+msgstr ""
