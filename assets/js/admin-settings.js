@@ -101,6 +101,61 @@
 
 			// Initialize Select2.
 			$( '.fsfw-multi-select' ).select2();
+
+			// Initialize Copy to Clipboard.
+			$( document ).on( 'click', '.copy-to-clipboard', function( e ) {
+        e.preventDefault();
+
+        // Find the target input/textarea
+        const targetSel = $( this ).data( 'clipboard-target' );
+        const $field    = $( targetSel );
+        if ( ! $field.length ) {
+            console.warn( 'Copy target not found:', targetSel );
+            return;
+        }
+
+        const value = $field.val();
+
+        // Use modern Clipboard API if supported
+        if ( navigator.clipboard && navigator.clipboard.writeText ) {
+            navigator.clipboard.writeText( value )
+                .then( function() {
+                    console.log( 'Copied to clipboard: ' + value );
+                } )
+                .catch( function( err ) {
+                    console.error( 'Clipboard API failed, falling back', err );
+                    fallbackCopy( value );
+                } );
+        } else {
+            // fallback for older browsers
+            fallbackCopy( value );
+        }
+
+        // ----------------------------------------
+        // Fallback helper: hidden textarea + execCommand
+        // ----------------------------------------
+        function fallbackCopy( text ) {
+						const $temp = $( '<textarea>' )
+                .css({
+                    position: 'fixed',
+                    top:      0,
+                    left:     0,
+                    opacity:  0
+                })
+                .val( text )
+                .appendTo( 'body' )
+                .focus()
+                .select();
+
+            try {
+                document.execCommand( 'copy' );
+                console.log( 'Copied to clipboard: ' + text );
+            } catch ( err ) {
+                console.error( 'Fallback: unable to copy', err );
+            }
+            $temp.remove();
+        }
+    } );
 		}
 	);
 }( jQuery, fsfw_settings_data ) );
