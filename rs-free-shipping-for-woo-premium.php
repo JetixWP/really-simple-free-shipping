@@ -3,7 +3,7 @@
  * Plugin Name: Really Simple Free Shipping for WooCommerce
  * Plugin URI:  https://jetixwp.com/plugins/rs-free-shipping-for-woocommerce
  * Description: Set up free shipping for multiple or specific products in WooCommerce.
- * Version:     0.2.0
+ * Version:     0.3.0
  * Author:      JetixWP Plugins
  * Author URI:  https://jetixwp.com
  * License:     GPL2
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FSFW_VERSION', '0.2.0' );
+define( 'FSFW_VERSION', '0.3.0' );
 define( 'FSFW_PLUGIN_FILE', __FILE__ );
 define( 'FSFW_PLUGIN_URL', plugin_dir_url( FSFW_PLUGIN_FILE ) );
 define( 'FSFW_PLUGIN_DIR', plugin_dir_path( FSFW_PLUGIN_FILE ) );
@@ -58,6 +58,7 @@ if ( ! function_exists( 'rs_fsfw_fs' ) ) {
 						'support' => false,
 						'contact' => false,
 						'account' => false,
+						'pricing'   => false,
 						'parent'  => array(
 							'slug' => 'jetixwp',
 						),

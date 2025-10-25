@@ -10,6 +10,7 @@ namespace FSFW\Shortcodes;
 use FSFW\Options;
 use function FSFW\WooCommerce\get_cart_total;
 use function FSFW\WooCommerce\get_minimum_free_shipping_amount;
+use function FSFW\WooCommerce\has_selected_products_in_cart_contents;
 use function WC;
 use function wc_price;
 use function FSFW\get_allowed_html;
@@ -121,24 +122,9 @@ class Progress_Text_Shortcode {
 			// Get selected products list (global, not per zone).
 			$selected = $options->get( 'selected_products', array() );
 
-			if ( empty( $selected ) || ! is_array( $selected ) ) {
-				return $progress_text;
-			}
 
-			$selected = array_map( 'intval', $selected );
-
-			// Bail if none of the selected items are in the cart.
-			$found = false;
-			foreach ( $cart as $item ) {
-				$pid = isset( $item['product_id'] ) ? intval( $item['product_id'] ) : 0;
-				if ( in_array( $pid, $selected, true ) ) {
-					$found = true;
-					break;
-				}
-			}
-
-			// Show free shipping available content if any of the selected items are in the cart.
-			if ( $found ) {
+			// Use helper function to check if selected products are in cart.
+			if ( has_selected_products_in_cart_contents( $cart, $selected ) ) {
 				$goal_reached = true;
 				$progress_text = $free_shipping_available_content;
 			}

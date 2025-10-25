@@ -72,7 +72,7 @@ class Register_Settings {
 		add_submenu_page(
 			$primary_slug,
 			__( 'Really Simple Free Shipping for Woo Settings', 'rs-free-shipping-for-woo-premium' ),
-			__( 'RS Free Shipping', 'rs-free-shipping-for-woo-premium' ),
+			__( 'Free Shipping', 'rs-free-shipping-for-woo-premium' ),
 			'manage_options',
 			'rs-fsfw-settings',
 			array( $this, 'settings_page' )
@@ -134,6 +134,11 @@ class Register_Settings {
 
 		// We should only save on the settings page.
 		if ( ! is_admin() || ! isset( $_GET['page'] ) || 'rs-fsfw-settings' !== $_GET['page'] ) {
+			return;
+		}
+
+		// Check user capability before processing settings.
+		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 

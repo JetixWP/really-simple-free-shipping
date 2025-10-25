@@ -9,6 +9,7 @@ namespace FSFW\WooCommerce\Front;
 
 use FSFW\Options;
 use function FSFW\get_allowed_html;
+use function FSFW\get_asset_version;
 
 /**
  * Class Progress_Bar.
@@ -71,7 +72,10 @@ class Progress_Bar {
 	 * Get progress bar.
 	 */
 	public function fsfw_get_progress_bar() {
-		// You may want to check a nonce here.
+		// Verify nonce for CSRF protection. Works for both logged-in and non-logged-in users.
+		if ( ! isset( $_POST['_ajax_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_ajax_nonce'] ) ), 'fsfw_progress_bar' ) ) {
+			wp_die( esc_html__( 'Security check failed', 'rs-free-shipping-for-woo-premium' ), 400 );
+		}
 
 		ob_start();
 		?>
@@ -124,7 +128,7 @@ class Progress_Bar {
 			'fsfw-progress-bar-updater',
 			FSFW_PLUGIN_URL . 'assets/js/progress-bar-updater.js',
 			array( 'jquery' ),
-			filemtime( FSFW_PLUGIN_DIR . 'assets/js/progress-bar-updater.js' ),
+			get_asset_version( FSFW_PLUGIN_DIR . 'assets/js/progress-bar-updater.js' ),
 			true
 		);
 		wp_localize_script(
@@ -213,9 +217,6 @@ class Progress_Bar {
 	 * @return array            Modified fragments.
 	 */
 	public function fsfw_full_progress_bar_fragments( $fragments ) {
-
-		ray( 'hiya' );
-
 		return $fragments;
 	}
 }

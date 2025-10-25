@@ -8,6 +8,7 @@
 namespace FSFW\Settings;
 
 use FSFW\Options;
+use function FSFW\get_asset_version;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -127,17 +128,17 @@ class Admin_Settings {
 		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
 		// Enqueue styles.
-		wp_enqueue_style( 'fsfw_settings_select2', FSFW_PLUGIN_URL . 'assets/css/select2/select2' . $suffix . '.css', array(), filemtime( FSFW_PLUGIN_DIR . 'assets/css/select2/select2' . $suffix . '.css' ) );
+		wp_enqueue_style( 'fsfw_settings_select2', FSFW_PLUGIN_URL . 'assets/css/select2/select2' . $suffix . '.css', array(), get_asset_version( FSFW_PLUGIN_DIR . 'assets/css/select2/select2' . $suffix . '.css' ) );
 
-		wp_enqueue_style( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/css/admin-settings.css', array( 'wp-color-picker' ), filemtime( FSFW_PLUGIN_DIR . 'assets/css/admin-settings.css' ) );
+		wp_enqueue_style( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/css/admin-settings.css', array( 'wp-color-picker' ), get_asset_version( FSFW_PLUGIN_DIR . 'assets/css/admin-settings.css' ) );
 
 		// Enqueue WP Media APIs.
 		wp_enqueue_media();
 
 		// Enqueue scripts.
-		wp_enqueue_script( 'fsfw_settings_select2', FSFW_PLUGIN_URL . 'assets/js/select2/select2' . $suffix . '.js', array( 'jquery' ), filemtime( FSFW_PLUGIN_DIR . 'assets/js/select2/select2' . $suffix . '.js' ), true );
+		wp_enqueue_script( 'fsfw_settings_select2', FSFW_PLUGIN_URL . 'assets/js/select2/select2' . $suffix . '.js', array( 'jquery' ), get_asset_version( FSFW_PLUGIN_DIR . 'assets/js/select2/select2' . $suffix . '.js' ), true );
 
-		wp_enqueue_script( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'wp-color-picker', 'fsfw_settings_select2' ), filemtime( FSFW_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
+		wp_enqueue_script( 'fsfw_settings', FSFW_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'wp-color-picker', 'fsfw_settings_select2' ), get_asset_version( FSFW_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
 
 		do_action( 'fsfw_settings_after_scripts' );
 

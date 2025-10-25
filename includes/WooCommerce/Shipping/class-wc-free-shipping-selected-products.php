@@ -10,6 +10,7 @@ namespace FSFW\WooCommerce\Shipping;
 use WC_Shipping_Method;
 use FSFW\Options;
 use function FSFW\WooCommerce\get_cart_total;
+use function FSFW\WooCommerce\has_selected_products_in_cart_contents;
 
 /**
  * WC_Free_Shipping_Selected_Products class.
@@ -68,23 +69,10 @@ class WC_Free_Shipping_Selected_Products extends WC_Shipping_Method {
 		$options  = Options::get_instance();
 		$selected = $options->get( 'selected_products', array() );
 
-		if ( empty( $selected ) || ! is_array( $selected ) ) {
-				return;
-		}
 
-		$selected = array_map( 'intval', $selected );
-
-		// Bail if none of the selected items are in the cart.
-		$found = false;
-		foreach ( $package['contents'] as $item ) {
-					 $pid = isset( $item['product_id'] ) ? intval( $item['product_id'] ) : 0;
-			if ( in_array( $pid, $selected, true ) ) {
-				$found = true;
-				break;
-			}
-		}
-		if ( ! $found ) {
-				 return;
+		// Use helper function to check if selected products are in cart.
+		if ( ! has_selected_products_in_cart_contents( $package['contents'], $selected ) ) {
+			return;
 		}
 
 		$method = $options->get( 'selected_products_method', 'selected-products-with-minimum' );

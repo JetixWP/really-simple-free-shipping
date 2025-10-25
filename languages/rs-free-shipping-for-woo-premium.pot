@@ -2,14 +2,14 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Really Simple Free Shipping for WooCommerce 0.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free-shipping-for-woo\n"
+"Project-Id-Version: Really Simple Free Shipping for WooCommerce 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rs-free-shipping-for-woo-premium\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-07-07T21:05:05+00:00\n"
+"POT-Creation-Date: 2025-10-25T19:06:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: rs-free-shipping-for-woo-premium\n"
@@ -44,46 +44,46 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:75
+#: includes/Settings/class-admin-settings.php:76
 msgid "Your settings have been saved."
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:148
+#: includes/Settings/class-admin-settings.php:149
 msgid "The changes you made will be lost if you navigate away from this page."
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:149
+#: includes/Settings/class-admin-settings.php:150
 msgid "Select Thumbnail Image"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:150
+#: includes/Settings/class-admin-settings.php:151
 msgid "Use this image"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:277
-#: includes/Settings/class-admin-settings.php:344
+#: includes/Settings/class-admin-settings.php:278
+#: includes/Settings/class-admin-settings.php:345
 msgid "Pro"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:278
-#: includes/Settings/class-admin-settings.php:501
+#: includes/Settings/class-admin-settings.php:279
+#: includes/Settings/class-admin-settings.php:502
 msgid "Checkout Pro now"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:532
+#: includes/Settings/class-admin-settings.php:533
 msgid "Change Image"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:533
+#: includes/Settings/class-admin-settings.php:534
 msgid "Revert to Default"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:687
-#: includes/Settings/class-admin-settings.php:752
+#: includes/Settings/class-admin-settings.php:688
+#: includes/Settings/class-admin-settings.php:753
 msgid "Toggle"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:790
+#: includes/Settings/class-admin-settings.php:791
 msgid "Copy"
 msgstr ""
 
@@ -102,7 +102,7 @@ msgid "Really Simple Free Shipping for Woo Settings"
 msgstr ""
 
 #: includes/Settings/class-register-settings.php:75
-msgid "RS Free Shipping"
+msgid "Free Shipping"
 msgstr ""
 
 #: includes/Settings/Tabs/class-calculation.php:22
@@ -192,27 +192,27 @@ msgid "Select the shipping methods to show when free shipping is reached. Works 
 msgstr ""
 
 #: includes/Settings/Tabs/class-general.php:22
-#: includes/Settings/Tabs/class-general.php:56
+#: includes/Settings/Tabs/class-general.php:72
 msgid "Selected Products"
 msgstr ""
 
-#: includes/Settings/Tabs/class-general.php:60
+#: includes/Settings/Tabs/class-general.php:76
 msgid "Method"
 msgstr ""
 
-#: includes/Settings/Tabs/class-general.php:64
-msgid "Minimum cart value can bet set via two places either the \"Free Shipping - Selected Products\" shipping method inside Shipping Zones or here via \"Calculation\" tab > \"Override Min Cart Value\"."
+#: includes/Settings/Tabs/class-general.php:80
+msgid "Minimum cart value can be set via two places either the \"Free Shipping - Selected Products\" shipping method inside Shipping Zones or here via \"Calculation\" tab > \"Override Min Cart Value\"."
 msgstr ""
 
-#: includes/Settings/Tabs/class-general.php:69
+#: includes/Settings/Tabs/class-general.php:85
 msgid "Selected Products with Minimum Cart Value"
 msgstr ""
 
-#: includes/Settings/Tabs/class-general.php:73
+#: includes/Settings/Tabs/class-general.php:89
 msgid "Selected Products without Minimum Cart Value"
 msgstr ""
 
-#: includes/Settings/Tabs/class-general.php:80
+#: includes/Settings/Tabs/class-general.php:96
 msgid "Products"
 msgstr ""
 
@@ -261,8 +261,8 @@ msgstr ""
 
 #: includes/Settings/Tabs/class-progress-bar.php:97
 #: includes/Settings/Tabs/class-progress-text.php:72
-#: includes/Shortcodes/class-progress-bar-shortcode.php:237
-#: includes/Shortcodes/class-progress-text-shortcode.php:81
+#: includes/Shortcodes/class-progress-bar-shortcode.php:221
+#: includes/Shortcodes/class-progress-text-shortcode.php:82
 msgid "{goal_counter} left for free-shipping goal!"
 msgstr ""
 
@@ -273,8 +273,8 @@ msgstr ""
 
 #: includes/Settings/Tabs/class-progress-bar.php:103
 #: includes/Settings/Tabs/class-progress-text.php:78
-#: includes/Shortcodes/class-progress-bar-shortcode.php:238
-#: includes/Shortcodes/class-progress-text-shortcode.php:82
+#: includes/Shortcodes/class-progress-bar-shortcode.php:222
+#: includes/Shortcodes/class-progress-text-shortcode.php:83
 msgid "Yayy! Free Shipping is now available!"
 msgstr ""
 
@@ -352,46 +352,50 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:29
-msgid "(JetixWP) Free Shipping – Selected Items"
+#: includes/WooCommerce/Front/class-progress-bar.php:77
+msgid "Security check failed"
 msgstr ""
 
 #: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:30
+msgid "(JetixWP) Free Shipping – Selected Items"
+msgstr ""
+
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:31
 msgid "Free shipping when any selected product is in the cart, which can be set at JetixWP > Free Shipping for Woo."
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:40
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:41
 msgid "Method Title"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:42
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:43
 msgid "Displayed during checkout"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:43
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:44
 msgid "Free Shipping (Selected Items)"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:46
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:47
 msgid "Minimum Order Amount"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:49
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:50
 msgid "Amount required for this method to be available. This option is used with \"Selected Products with Minimum Cart Value\" Setting at JetixWP > Free Shipping for Woo."
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:97
+#: rs-free-shipping-for-woo-premium.php:98
 msgid "Free Shipping for WooCommerce is not working because you need to activate the WooCommerce plugin."
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:98
+#: rs-free-shipping-for-woo-premium.php:99
 msgid "Activate WooCommerce Now"
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:106
+#: rs-free-shipping-for-woo-premium.php:107
 msgid "Free Shipping for WooCommerce is not working because you need to install the WooCommerce plugin."
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:107
+#: rs-free-shipping-for-woo-premium.php:108
 msgid "Install WooCommerce Now"
 msgstr ""

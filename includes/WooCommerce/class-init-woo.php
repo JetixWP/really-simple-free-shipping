@@ -55,6 +55,20 @@ class Init_Woo {
 
 		// Filter shipping rates.
 		add_filter( 'woocommerce_package_rates', array( $this, 'only_show_filtered_rates' ), 100, 2 );
+
+		// Invalidate product cache when products are modified.
+		add_action( 'save_post_product', array( $this, 'invalidate_products_cache' ) );
+		add_action( 'delete_post', array( $this, 'invalidate_products_cache' ) );
+		add_action( 'woocommerce_product_set_stock', array( $this, 'invalidate_products_cache' ) );
+	}
+
+	/**
+	 * Invalidate products cache when products are modified.
+	 *
+	 * @return void
+	 */
+	public function invalidate_products_cache() {
+		delete_transient( 'fsfw_products_cache_full' );
 	}
 
 	/**

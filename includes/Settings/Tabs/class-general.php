@@ -33,21 +33,37 @@ class General extends Settings_Page {
 	 */
 	public function get_settings( $current_section = '' ) {
 
-		// Assuming wc_get_products is available and working.
-		$products_full = wc_get_products(
-			array(
-				'limit' => -1, // Get all products.
-			)
-		);
+		// Use transient cache for products list (expires in 6 hours).
+		// This prevents excessive database queries on every settings page load.
+		$cache_key = 'fsfw_products_cache_full';
+		$cache_time = 6 * HOUR_IN_SECONDS;
 
-		$products_simple = array();
+		$products_simple = get_transient( $cache_key );
 
-		if ( ! empty( $products_full ) ) {
-			foreach ( $products_full as $product ) {
-				if ( is_a( $product, 'WC_Product' ) ) {
-					$products_simple[ $product->get_id() ] = '(type:' . esc_html( $product->get_type() ) . ') [id:' . esc_html( $product->get_id() ) . '] ' . wp_kses( $product->get_name(), array() );
+		if ( false === $products_simple ) {
+			// Fetch all products for the multiselect field.
+			// Note: On sites with 100k+ products, this will still load into memory,
+			// but caching reduces the frequency from every page load to once per cache period.
+			$products_full = wc_get_products(
+				array(
+					'limit' => -1,
+					'orderby' => 'title',
+					'order' => 'ASC',
+				)
+			);
+
+			$products_simple = array();
+
+			if ( ! empty( $products_full ) ) {
+				foreach ( $products_full as $product ) {
+					if ( is_a( $product, 'WC_Product' ) ) {
+						$products_simple[ $product->get_id() ] = '(type:' . esc_html( $product->get_type() ) . ') [id:' . esc_html( $product->get_id() ) . '] ' . wp_kses( $product->get_name(), array() );
+					}
 				}
 			}
+
+			// Cache results for 6 hours to reduce database load.
+			set_transient( $cache_key, $products_simple, $cache_time );
 		}
 
 		$settings = array(
@@ -62,7 +78,7 @@ class General extends Settings_Page {
 				'type'    => 'radio',
 				'default' => 'selected-products-with-minimum',
 				'desc'    => esc_html__(
-					'Minimum cart value can bet set via two places either the "Free Shipping - Selected Products" shipping method inside Shipping Zones or here via "Calculation" tab > "Override Min Cart Value".',
+					'Minimum cart value can be set via two places either the "Free Shipping - Selected Products" shipping method inside Shipping Zones or here via "Calculation" tab > "Override Min Cart Value".',
 					'rs-free-shipping-for-woo-premium'
 				),
 				'options' => array(
