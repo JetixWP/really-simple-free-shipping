@@ -9,6 +9,7 @@ namespace FSFW\WooCommerce\Front;
 
 use FSFW\Options;
 use function FSFW\get_allowed_html;
+use function FSFW\get_asset_version;
 
 /**
  * Class Progress_Bar.
@@ -124,7 +125,7 @@ class Progress_Bar {
 			'fsfw-progress-bar-updater',
 			FSFW_PLUGIN_URL . 'assets/js/progress-bar-updater.js',
 			array( 'jquery' ),
-			filemtime( FSFW_PLUGIN_DIR . 'assets/js/progress-bar-updater.js' ),
+			get_asset_version( FSFW_PLUGIN_DIR . 'assets/js/progress-bar-updater.js' ),
 			true
 		);
 		wp_localize_script(
