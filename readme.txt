@@ -2,8 +2,8 @@
 Contributors: jetixwp, lushkant
 Requires at least: 6.0
 Requires PHP: 8.0
-Tested up to: 6.8.1
-Stable tag: 0.2.0
+Tested up to: 6.8.3
+Stable tag: 0.3.0
 WC requires at least: 7.0
 WC tested up to: 10.0
 Tags: shipping, woocommerce, free shipping, product shipping
@@ -31,6 +31,15 @@ You can get help by reaching out to support@jetixwp.com.
 
 
 == Changelog ==
+
+= 0.3.0 =
+* Fix: Remove debugging code
+* Improvement: Cache products list in transient to avoid extreme cases
+* Improvement: Add nonce verification at ajax
+* Improvement: Performance fixes with debugging helpers
+* Improvement: Update plugin menu name
+* Improvement: Updated translation files
+* Improvement: Other minor changes
 
 = 0.2.0 =
 * New: Added support for WooCommerce 10
