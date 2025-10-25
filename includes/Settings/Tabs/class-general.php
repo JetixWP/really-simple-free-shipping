@@ -78,7 +78,7 @@ class General extends Settings_Page {
 				'type'    => 'radio',
 				'default' => 'selected-products-with-minimum',
 				'desc'    => esc_html__(
-					'Minimum cart value can bet set via two places either the "Free Shipping - Selected Products" shipping method inside Shipping Zones or here via "Calculation" tab > "Override Min Cart Value".',
+					'Minimum cart value can be set via two places either the "Free Shipping - Selected Products" shipping method inside Shipping Zones or here via "Calculation" tab > "Override Min Cart Value".',
 					'rs-free-shipping-for-woo-premium'
 				),
 				'options' => array(
