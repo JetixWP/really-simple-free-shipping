@@ -176,3 +176,35 @@ function get_minimum_free_shipping_amount() {
 
 	return $result;
 }
+
+/**
+ * Check if any of the selected products are in the cart contents.
+ *
+ * @param array $cart_contents Cart contents array.
+ * @param array $selected_product_ids Array of selected product IDs.
+ *
+ * @return bool True if any selected product is in cart, false otherwise.
+ */
+function has_selected_products_in_cart_contents( $cart_contents, $selected_product_ids ) {
+	// Validate inputs.
+	if ( empty( $selected_product_ids ) || ! is_array( $selected_product_ids ) ) {
+		return false;
+	}
+
+	if ( empty( $cart_contents ) || ! is_array( $cart_contents ) ) {
+		return false;
+	}
+
+	// Ensure all selected IDs are integers for strict comparison.
+	$selected_product_ids = array_map( 'intval', $selected_product_ids );
+
+	// Check if any of the selected items are in the cart.
+	foreach ( $cart_contents as $item ) {
+		$pid = isset( $item['product_id'] ) ? intval( $item['product_id'] ) : 0;
+		if ( in_array( $pid, $selected_product_ids, true ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}

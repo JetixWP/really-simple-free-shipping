@@ -10,6 +10,7 @@ namespace FSFW\Shortcodes;
 use FSFW\Options;
 use function FSFW\WooCommerce\get_cart_total;
 use function FSFW\WooCommerce\get_minimum_free_shipping_amount;
+use function FSFW\WooCommerce\has_selected_products_in_cart_contents;
 use function WC;
 use function wc_price;
 
@@ -53,31 +54,14 @@ class Progress_Bar_Shortcode {
 		// Get options.
 		$options = Options::get_instance();
 
-		// Flag.
-		$found = false;
-
 		// Get cart.
 		$cart = WC()->cart->get_cart();
 
 		// Get selected products list (global, not per zone).
 		$selected = $options->get( 'selected_products', array() );
 
-		if ( empty( $selected ) || ! is_array( $selected ) ) {
-			return $found;
-		}
-
-		$selected = array_map( 'intval', $selected );
-
-		// Check if any of the selected items are in the cart.
-		foreach ( $cart as $item ) {
-			$pid = isset( $item['product_id'] ) ? intval( $item['product_id'] ) : 0;
-			if ( in_array( $pid, $selected, true ) ) {
-				$found = true;
-				break;
-			}
-		}
-
-		return $found;
+		// Use helper function to check if selected products are in cart.
+		return has_selected_products_in_cart_contents( $cart, $selected );
 	}
 
 	/**
