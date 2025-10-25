@@ -5,7 +5,7 @@ Requires PHP: 8.0
 Tested up to: 6.8.3
 Stable tag: 0.3.0
 WC requires at least: 7.0
-WC tested up to: 10.0
+WC tested up to: 10.3.3
 Tags: shipping, woocommerce, free shipping, product shipping
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
