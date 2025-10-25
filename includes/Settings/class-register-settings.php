@@ -137,6 +137,11 @@ class Register_Settings {
 			return;
 		}
 
+		// Check user capability before processing settings.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		// Include settings pages.
 		Admin_Settings::get_settings_pages();
 
