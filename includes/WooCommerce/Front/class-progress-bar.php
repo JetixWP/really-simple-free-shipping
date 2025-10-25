@@ -214,9 +214,6 @@ class Progress_Bar {
 	 * @return array            Modified fragments.
 	 */
 	public function fsfw_full_progress_bar_fragments( $fragments ) {
-
-		ray( 'hiya' );
-
 		return $fragments;
 	}
 }
