@@ -58,6 +58,7 @@ if ( ! function_exists( 'rs_fsfw_fs' ) ) {
 						'support' => false,
 						'contact' => false,
 						'account' => false,
+						'pricing'   => false,
 						'parent'  => array(
 							'slug' => 'jetixwp',
 						),
