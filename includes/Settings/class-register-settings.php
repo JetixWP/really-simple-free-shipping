@@ -2,12 +2,12 @@
 /**
  * Settings handler.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Settings;
+namespace RS_Free_Shipping\Settings;
 
-use FSFW\Options;
+use RS_Free_Shipping\Options;
 
 /**
  * Register Settings.
@@ -31,7 +31,7 @@ class Register_Settings {
 
 		add_action( 'init', array( $this, 'create_options' ) );
 
-		add_action( 'load-settings_page_rs-fsfw-settings', array( $this, 'cleanup_plugin_settings_page' ) );
+		add_action( 'load-settings_page_rs-free-shipping-settings', array( $this, 'cleanup_plugin_settings_page' ) );
 	}
 
 	/**
@@ -59,8 +59,8 @@ class Register_Settings {
 
 		if ( ! isset( $admin_page_hooks['jetixwp'] ) ) {
 			add_menu_page(
-				_x( 'JetixWP Plugins', 'Page title', 'rs-free-shipping-for-woo-premium' ),
-				_x( 'JetixWP', 'Menu title', 'rs-free-shipping-for-woo-premium' ),
+				_x( 'JetixWP Plugins', 'Page title', 'really-simple-free-shipping' ),
+				_x( 'JetixWP', 'Menu title', 'really-simple-free-shipping' ),
 				'manage_options',
 				$primary_slug,
 				'__return_null',
@@ -71,10 +71,10 @@ class Register_Settings {
 
 		add_submenu_page(
 			$primary_slug,
-			__( 'Really Simple Free Shipping for Woo Settings', 'rs-free-shipping-for-woo-premium' ),
-			__( 'Free Shipping', 'rs-free-shipping-for-woo-premium' ),
+			__( 'Really Simple Free Shipping for Woo Settings', 'really-simple-free-shipping' ),
+			__( 'Free Shipping', 'really-simple-free-shipping' ),
 			'manage_options',
-			'rs-fsfw-settings',
+			'rs-free-shipping-settings',
 			array( $this, 'settings_page' )
 		);
 
@@ -103,7 +103,7 @@ class Register_Settings {
 		}
 
 		// Include settings so that we can run through defaults.
-		include FSFW_PLUGIN_DIR . 'includes/Settings/class-admin-settings.php';
+		include RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/Settings/class-admin-settings.php';
 
 		$settings = Admin_Settings::get_settings_pages();
 
@@ -133,7 +133,7 @@ class Register_Settings {
 		global $current_tab, $current_section;
 
 		// We should only save on the settings page.
-		if ( ! is_admin() || ! isset( $_GET['page'] ) || 'rs-fsfw-settings' !== $_GET['page'] ) {
+		if ( ! is_admin() || ! isset( $_GET['page'] ) || 'rs-free-shipping-settings' !== $_GET['page'] ) {
 			return;
 		}
 
@@ -151,10 +151,10 @@ class Register_Settings {
 		$nonce           = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
 		// Save settings if data has been posted.
-		if ( wp_verify_nonce( $nonce, 'rs-fsfw-settings' ) ) {
-			if ( '' !== $current_section && apply_filters( "fsfw_save_settings_{$current_tab}_{$current_section}", ! empty( $_POST['save'] ) ) ) {
+		if ( wp_verify_nonce( $nonce, 'rs-free-shipping-settings' ) ) {
+			if ( '' !== $current_section && apply_filters( "rs_free_shipping_save_settings_{$current_tab}_{$current_section}", ! empty( $_POST['save'] ) ) ) {
 				Admin_Settings::save();
-			} elseif ( '' === $current_section && apply_filters( "fsfw_save_settings_{$current_tab}", ! empty( $_POST['save'] ) || isset( $_POST['fsfw-license_activate'] ) ) ) {
+			} elseif ( '' === $current_section && apply_filters( "rs_free_shipping_save_settings_{$current_tab}", ! empty( $_POST['save'] ) || isset( $_POST['rs_free_shipping-license_activate'] ) ) ) {
 				Admin_Settings::save();
 			}
 		}
@@ -177,9 +177,9 @@ class Register_Settings {
  * @param string|array $var Data to sanitize.
  * @return string|array
  */
-function fsfw_clean( $var ) {
+function rs_free_shipping_clean( $var ) {
 	if ( is_array( $var ) ) {
-		return array_map( __NAMESPACE__ . '\fsfw_clean', $var );
+		return array_map( __NAMESPACE__ . '\rs_free_shipping_clean', $var );
 	}
 
 	return is_scalar( $var ) ? sanitize_text_field( $var ) : $var;
@@ -188,11 +188,11 @@ function fsfw_clean( $var ) {
 /**
  * Output admin fields.
  *
- * Loops though the FSFW options array and outputs each field.
+ * Loops though the ReallySimpleFreeShipping options array and outputs each field.
  *
  * @param array $options Opens array to output.
  */
-function fsfw_admin_fields( $options ) {
+function rs_free_shipping_admin_fields( $options ) {
 
 	if ( ! class_exists( 'Admin_Settings', false ) ) {
 		include __DIR__ . '/class-admin-settings.php';
@@ -207,7 +207,7 @@ function fsfw_admin_fields( $options ) {
  * @param array $options Option fields to save.
  * @param array $data Passed data.
  */
-function fsfw_update_options( $options ) {
+function rs_free_shipping_update_options( $options ) {
 
 	if ( ! class_exists( 'Admin_Settings', false ) ) {
 		include __DIR__ . '/class-admin-settings.php';
@@ -223,7 +223,7 @@ function fsfw_update_options( $options ) {
  * @param mixed $default Default value to save.
  * @return string
  */
-function fsfw_settings_get_option( $option_name, $default = '' ) {
+function rs_free_shipping_settings_get_option( $option_name, $default = '' ) {
 
 	if ( ! class_exists( 'Admin_Settings', false ) ) {
 		include __DIR__ . '/class-admin-settings.php';
@@ -240,6 +240,6 @@ function fsfw_settings_get_option( $option_name, $default = '' ) {
  * @throws Exception Last error triggered.
  * @return string
  */
-function fsfw_settings_sanitize_cost( $value ) {
+function rs_free_shipping_settings_sanitize_cost( $value ) {
 	return \Automattic\WooCommerce\Utilities\NumberUtil::sanitize_cost_in_current_locale( $value );
 }

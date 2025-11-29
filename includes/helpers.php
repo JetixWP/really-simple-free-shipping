@@ -2,10 +2,10 @@
 /**
  * Helper functions for the plugin.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW;
+namespace RS_Free_Shipping;
 
 /**
  * Get asset version for cache busting.
@@ -23,7 +23,7 @@ function get_asset_version( $file_path = '' ) {
 	}
 
 	// Otherwise, use plugin version constant
-	return FSFW_VERSION;
+	return RS_FREE_SHIPPING_VERSION;
 }
 
 /**

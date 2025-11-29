@@ -2,10 +2,10 @@
 /**
  * Shortcodes register class.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Shortcodes;
+namespace RS_Free_Shipping\Shortcodes;
 
 /**
  * Class Register_Shortcodes.
@@ -29,7 +29,7 @@ class Register_Shortcodes {
 	 * Register includes.
 	 */
 	public function register_includes() {
-		require_once FSFW_PLUGIN_DIR . 'includes/Shortcodes/class-progress-text-shortcode.php';
-		require_once FSFW_PLUGIN_DIR . 'includes/Shortcodes/class-progress-bar-shortcode.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/Shortcodes/class-progress-text-shortcode.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/Shortcodes/class-progress-bar-shortcode.php';
 	}
 }

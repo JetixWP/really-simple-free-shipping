@@ -2,18 +2,18 @@
 /**
  * Progress Text Shortcode class.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Shortcodes;
+namespace RS_Free_Shipping\Shortcodes;
 
-use FSFW\Options;
-use function FSFW\WooCommerce\get_cart_total;
-use function FSFW\WooCommerce\get_minimum_free_shipping_amount;
-use function FSFW\WooCommerce\has_selected_products_in_cart_contents;
+use RS_Free_Shipping\Options;
+use function RS_Free_Shipping\WooCommerce\get_cart_total;
+use function RS_Free_Shipping\WooCommerce\get_minimum_free_shipping_amount;
+use function RS_Free_Shipping\WooCommerce\has_selected_products_in_cart_contents;
 use function WC;
 use function wc_price;
-use function FSFW\get_allowed_html;
+use function RS_Free_Shipping\get_allowed_html;
 
 /**
  * Class Progress_Text_Shortcode.
@@ -42,7 +42,7 @@ class Progress_Text_Shortcode {
 	 * Setup hooks.
 	 */
 	public function setup_hooks() {
-		add_shortcode( 'fsfw_progress_text', array( $this, 'progress_text_shortcode' ) );
+		add_shortcode( 'rs_free_shipping_progress_text', array( $this, 'progress_text_shortcode' ) );
 	}
 
 	/**
@@ -79,8 +79,8 @@ class Progress_Text_Shortcode {
 		$goal_reached = false;
 
 		// Text/content to display.
-		$goal_counter_content = $options->get( 'progress_text_goal_counter_content', __( '{goal_counter} left for free-shipping goal!', 'rs-free-shipping-for-woo-premium' ) );
-		$free_shipping_available_content = $options->get( 'progress_text_free_shipping_available_content', __( 'Yayy! Free Shipping is now available!', 'rs-free-shipping-for-woo-premium' ) );
+		$goal_counter_content = $options->get( 'progress_text_goal_counter_content', __( '{goal_counter} left for free-shipping goal!', 'really-simple-free-shipping' ) );
+		$free_shipping_available_content = $options->get( 'progress_text_free_shipping_available_content', __( 'Yayy! Free Shipping is now available!', 'really-simple-free-shipping' ) );
 
 		// Check minimum order amount.
 		$minimum_free_shipping_amount = get_minimum_free_shipping_amount();
@@ -99,7 +99,7 @@ class Progress_Text_Shortcode {
 				$goal_counter_content = str_replace( array( '{goal_counter}', '{goal_total}', '{current_cart_total}' ), array( wc_price( $goal_counter ), wc_price( $goal_total ), wc_price( $current_cart_total ) ), $goal_counter_content );
 
 				if ( str_contains( $goal_counter_content, '{progress_bar}' ) ) {
-					$goal_counter_content = str_replace( '{progress_bar}', do_shortcode( '[fsfw_mini_progress_bar]' ), $goal_counter_content );
+					$goal_counter_content = str_replace( '{progress_bar}', do_shortcode( '[rs_free_shipping_mini_progress_bar]' ), $goal_counter_content );
 				}
 
 				$progress_text = $goal_counter_content;
@@ -109,7 +109,7 @@ class Progress_Text_Shortcode {
 				$free_shipping_available_content = str_replace( array( '{goal_counter}', '{goal_total}', '{current_cart_total}' ), array( wc_price( $goal_counter ), wc_price( $goal_total ), wc_price( $current_cart_total ) ), $free_shipping_available_content );
 
 				if ( str_contains( $free_shipping_available_content, '{progress_bar}' ) ) {
-					$free_shipping_available_content = str_replace( '{progress_bar}', do_shortcode( '[fsfw_mini_progress_bar]' ), $free_shipping_available_content );
+					$free_shipping_available_content = str_replace( '{progress_bar}', do_shortcode( '[rs_free_shipping_mini_progress_bar]' ), $free_shipping_available_content );
 				}
 
 				$progress_text = $free_shipping_available_content;
@@ -121,7 +121,6 @@ class Progress_Text_Shortcode {
 		if ( 'selected-products-without-minimum' === $selected_products_method ) {
 			// Get selected products list (global, not per zone).
 			$selected = $options->get( 'selected_products', array() );
-
 
 			// Use helper function to check if selected products are in cart.
 			if ( has_selected_products_in_cart_contents( $cart, $selected ) ) {
@@ -137,7 +136,7 @@ class Progress_Text_Shortcode {
 
 		$allowed_html = get_allowed_html();
 
-		return '<div class="fsfw-progress-text"><p>' . wp_kses( $progress_text, $allowed_html ) . '</p></div>';
+		return '<div class="rs_free_shipping-progress-text"><p>' . wp_kses( $progress_text, $allowed_html ) . '</p></div>';
 	}
 }
 

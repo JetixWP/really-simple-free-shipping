@@ -2,13 +2,13 @@
 /**
  * WooCommerce init class.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\WooCommerce;
+namespace RS_Free_Shipping\WooCommerce;
 
-use FSFW\Options;
-use FSFW\WooCommerce\Shipping\WC_Free_Shipping_Selected_Products;
+use RS_Free_Shipping\Options;
+use RS_Free_Shipping\WooCommerce\Shipping\WC_Free_Shipping_Selected_Products;
 
 /**
  * Class Init_Woo.
@@ -40,10 +40,10 @@ class Init_Woo {
 	 */
 	public function register_includes() {
 		// Helper functions.
-		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/helper-functions.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/WooCommerce/helper-functions.php';
 
 		// Front-end classes.
-		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/Front/class-progress-bar.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/WooCommerce/Front/class-progress-bar.php';
 	}
 
 	/**
@@ -68,7 +68,7 @@ class Init_Woo {
 	 * @return void
 	 */
 	public function invalidate_products_cache() {
-		delete_transient( 'fsfw_products_cache_full' );
+		delete_transient( 'rs_free_shipping_products_cache_full' );
 	}
 
 	/**
@@ -87,7 +87,7 @@ class Init_Woo {
 	 * Add shipping method.
 	 */
 	public function add_shipping_method() {
-		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php';
 	}
 
 	/**
@@ -104,7 +104,7 @@ class Init_Woo {
 			return $rates;
 		}
 
-		$show_methods = $options->get( 'calculation_show_shipping_methods', array( 'free_shipping', 'fsfw_free_selected_products' ) );
+		$show_methods = $options->get( 'calculation_show_shipping_methods', array( 'free_shipping', 'rs_free_shipping_free_selected_products' ) );
 
 		$allowed_rates  = array();
 

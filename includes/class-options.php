@@ -2,15 +2,15 @@
 /**
  * Options management.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW;
+namespace RS_Free_Shipping;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * FSFW options registration and management.
+ * ReallySimpleFreeShipping options registration and management.
  */
 class Options {
 	/**
@@ -23,7 +23,7 @@ class Options {
 	/**
 	 * Options key.
 	 */
-	const OPTION_KEY = 'fsfw_options';
+	const OPTION_KEY = 'rs_free_shipping_options';
 
 	/**
 	 * Get an instance of class.

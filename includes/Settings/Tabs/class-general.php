@@ -2,10 +2,10 @@
 /**
  * General Settings
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Settings;
+namespace RS_Free_Shipping\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class General extends Settings_Page {
 	 */
 	public function __construct() {
 		$this->id    = 'general';
-		$this->label = __( 'Selected Products', 'rs-free-shipping-for-woo-premium' );
+		$this->label = __( 'Selected Products', 'really-simple-free-shipping' );
 
 		parent::__construct();
 	}
@@ -35,7 +35,7 @@ class General extends Settings_Page {
 
 		// Use transient cache for products list (expires in 6 hours).
 		// This prevents excessive database queries on every settings page load.
-		$cache_key = 'fsfw_products_cache_full';
+		$cache_key = 'rs_free_shipping_products_cache_full';
 		$cache_time = 6 * HOUR_IN_SECONDS;
 
 		$products_simple = get_transient( $cache_key );
@@ -69,31 +69,31 @@ class General extends Settings_Page {
 		$settings = array(
 			array(
 				'type' => 'title',
-				'title' => esc_html__( 'Selected Products', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Selected Products', 'really-simple-free-shipping' ),
 				'desc' => 'Selected Products requires "Free Shipping - Selected Products" shipping method to be added in your WooCommerce > Shipping > Shipping Zones.',
 			),
 			array(
-				'title'   => esc_html__( 'Method', 'rs-free-shipping-for-woo-premium' ),
+				'title'   => esc_html__( 'Method', 'really-simple-free-shipping' ),
 				'id'      => 'selected_products_method',
 				'type'    => 'radio',
 				'default' => 'selected-products-with-minimum',
 				'desc'    => esc_html__(
 					'Minimum cart value can be set via two places either the "Free Shipping - Selected Products" shipping method inside Shipping Zones or here via "Calculation" tab > "Override Min Cart Value".',
-					'rs-free-shipping-for-woo-premium'
+					'really-simple-free-shipping'
 				),
 				'options' => array(
 					'selected-products-with-minimum' => esc_html__(
 						'Selected Products with Minimum Cart Value',
-						'rs-free-shipping-for-woo-premium'
+						'really-simple-free-shipping'
 					),
 					'selected-products-without-minimum' => esc_html__(
 						'Selected Products without Minimum Cart Value',
-						'rs-free-shipping-for-woo-premium'
+						'really-simple-free-shipping'
 					),
 				),
 			),
 			array(
-				'title' => esc_html__( 'Products', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Products', 'really-simple-free-shipping' ),
 				'id'    => 'selected_products',
 				'type'  => 'multiselect',
 				'options' => $products_simple,
@@ -105,11 +105,11 @@ class General extends Settings_Page {
 		);
 
 			$settings = apply_filters(
-				'fsfw_general_settings',
+				'rs_free_shipping_general_settings',
 				$settings
 			);
 
-		return apply_filters( 'fsfw_get_settings_' . $this->id, $settings );
+		return apply_filters( 'rs_free_shipping_get_settings_' . $this->id, $settings );
 	}
 
 	/**
@@ -122,7 +122,7 @@ class General extends Settings_Page {
 
 		Admin_Settings::save_fields( $settings );
 		if ( $current_section ) {
-			do_action( 'fsfw_update_options_' . $this->id . '_' . $current_section );
+			do_action( 'rs_free_shipping_update_options_' . $this->id . '_' . $current_section );
 		}
 	}
 }

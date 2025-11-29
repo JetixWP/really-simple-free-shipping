@@ -2,14 +2,14 @@
 /**
  * Progress Bar class.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\WooCommerce\Front;
+namespace RS_Free_Shipping\WooCommerce\Front;
 
-use FSFW\Options;
-use function FSFW\get_allowed_html;
-use function FSFW\get_asset_version;
+use RS_Free_Shipping\Options;
+use function RS_Free_Shipping\get_allowed_html;
+use function RS_Free_Shipping\get_asset_version;
 
 /**
  * Class Progress_Bar.
@@ -42,11 +42,11 @@ class Progress_Bar {
 		add_action( 'wp_footer', array( $this, 'render' ) );
 
 		// Custom AJAX.
-		add_action( 'wp_ajax_fsfw_get_progress_bar', array( $this, 'fsfw_get_progress_bar' ) );
-		add_action( 'wp_ajax_nopriv_fsfw_get_progress_bar', array( $this, 'fsfw_get_progress_bar' ) );
+		add_action( 'wp_ajax_rs_free_shipping_get_progress_bar', array( $this, 'rs_free_shipping_get_progress_bar' ) );
+		add_action( 'wp_ajax_nopriv_rs_free_shipping_get_progress_bar', array( $this, 'rs_free_shipping_get_progress_bar' ) );
 
 		// Fragments.
-		add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'fsfw_progress_bar_fragments' ) );
+		add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'rs_free_shipping_progress_bar_fragments' ) );
 	}
 
 	/**
@@ -55,32 +55,32 @@ class Progress_Bar {
 	 * @param  array $fragments Existing fragments.
 	 * @return array            Modified fragments.
 	 */
-	public function fsfw_progress_bar_fragments( $fragments ) {
+	public function rs_free_shipping_progress_bar_fragments( $fragments ) {
 		// Output the exact HTML container you have on your pages
-		// wrapping the [fsfw_progress_bar] shortcode.
+		// wrapping the [rs_free_shipping_progress_bar] shortcode.
 		ob_start();
 		?>
-		<div class="fsfw-full-progress-bar-container">
-				<?php echo do_shortcode( '[fsfw_progress_bar additional_classes="global"]' ); ?>
+		<div class="rs_free_shipping-full-progress-bar-container">
+				<?php echo do_shortcode( '[rs_free_shipping_progress_bar additional_classes="global"]' ); ?>
 		</div>
 		<?php
-		$fragments['div.fsfw-full-progress-bar-container'] = ob_get_clean();
+		$fragments['div.rs_free_shipping-full-progress-bar-container'] = ob_get_clean();
 		return $fragments;
 	}
 
 	/**
 	 * Get progress bar.
 	 */
-	public function fsfw_get_progress_bar() {
+	public function rs_free_shipping_get_progress_bar() {
 		// Verify nonce for CSRF protection. Works for both logged-in and non-logged-in users.
-		if ( ! isset( $_POST['_ajax_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_ajax_nonce'] ) ), 'fsfw_progress_bar' ) ) {
-			wp_die( esc_html__( 'Security check failed', 'rs-free-shipping-for-woo-premium' ), 400 );
+		if ( ! isset( $_POST['_ajax_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_ajax_nonce'] ) ), 'rs_free_shipping_progress_bar' ) ) {
+			wp_die( esc_html__( 'Security check failed', 'really-simple-free-shipping' ), 400 );
 		}
 
 		ob_start();
 		?>
-		<div class="fsfw-full-progress-bar-container">
-			<?php echo do_shortcode( '[fsfw_progress_bar additional_classes="global"]' ); ?>
+		<div class="rs_free_shipping-full-progress-bar-container">
+			<?php echo do_shortcode( '[rs_free_shipping_progress_bar additional_classes="global"]' ); ?>
 		</div>
 		<?php
 		$output = ob_get_clean();
@@ -96,8 +96,8 @@ class Progress_Bar {
 	 */
 	public function render() {
 		?>
-		<div class="fsfw-full-progress-bar-container">
-			<?php echo do_shortcode( '[fsfw_progress_bar additional_classes="global"]' ); ?>
+		<div class="rs_free_shipping-full-progress-bar-container">
+			<?php echo do_shortcode( '[rs_free_shipping_progress_bar additional_classes="global"]' ); ?>
 		</div>
 		<?php
 	}
@@ -109,11 +109,11 @@ class Progress_Bar {
 		$options = Options::get_instance();
 
 		// Styles.
-		wp_register_style( 'fsfw-progress-bar', false, array(), FSFW_VERSION );
+		wp_register_style( 'rs_free_shipping-progress-bar', false, array(), RS_FREE_SHIPPING_VERSION );
 
-		wp_enqueue_style( 'fsfw-progress-bar' );
+		wp_enqueue_style( 'rs_free_shipping-progress-bar' );
 
-		wp_add_inline_style( 'fsfw-progress-bar', $this->get_front_styles() );
+		wp_add_inline_style( 'rs_free_shipping-progress-bar', $this->get_front_styles() );
 
 		if ( ! $options->get( 'progress_bar_show_globally', true ) ) {
 			return;
@@ -125,18 +125,18 @@ class Progress_Bar {
 		}
 
 		wp_enqueue_script(
-			'fsfw-progress-bar-updater',
-			FSFW_PLUGIN_URL . 'assets/js/progress-bar-updater.js',
+			'rs_free_shipping-progress-bar-updater',
+			RS_FREE_SHIPPING_PLUGIN_URL . 'assets/js/progress-bar-updater.js',
 			array( 'jquery' ),
-			get_asset_version( FSFW_PLUGIN_DIR . 'assets/js/progress-bar-updater.js' ),
+			get_asset_version( RS_FREE_SHIPPING_PLUGIN_DIR . 'assets/js/progress-bar-updater.js' ),
 			true
 		);
 		wp_localize_script(
-			'fsfw-progress-bar-updater',
-			'fsfw_pb',
+			'rs_free_shipping-progress-bar-updater',
+			'rs_free_shipping_pb',
 			array(
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'    => wp_create_nonce( 'fsfw_progress_bar' ),
+				'nonce'    => wp_create_nonce( 'rs_free_shipping_progress_bar' ),
 			)
 		);
 	}
@@ -163,7 +163,7 @@ class Progress_Bar {
 		$styles = '';
 
 		// Global.
-		$styles .= '.fsfw-full-progress-bar.global, .fsfw-mini-progress-bar.global { 
+		$styles .= '.rs_free_shipping-full-progress-bar.global, .rs_free_shipping-mini-progress-bar.global { 
 									position: fixed;
 									bottom: 0;
 									left: 0;
@@ -174,36 +174,36 @@ class Progress_Bar {
 									z-index: 9999;
 								}';
 
-		$styles .= '.fsfw-full-progress-bar.global .fsfw-progress-bar-wrapper, 
-								.fsfw-mini-progress-bar.global .fsfw-progress-bar-wrapper {
+		$styles .= '.rs_free_shipping-full-progress-bar.global .rs_free_shipping-progress-bar-wrapper, 
+								.rs_free_shipping-mini-progress-bar.global .rs_free_shipping-progress-bar-wrapper {
 									padding: 20px;
 								}';
 
 		// Inline.
-		$styles .= '.fsfw-full-progress-bar, .fsfw-mini-progress-bar { 
+		$styles .= '.rs_free_shipping-full-progress-bar, .rs_free_shipping-mini-progress-bar { 
 									width: 100%;
 								}';
 
-		$styles .= '.fsfw-full-progress-bar .fsfw-progress-bar, 
-								.fsfw-mini-progress-bar .fsfw-progress-bar { 
+		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-bar, 
+								.rs_free_shipping-mini-progress-bar .rs_free_shipping-progress-bar { 
 									background-color: ' . $bar_background_color . ';
 									width: 100%;
 									height: 20px;
 								}';
 
-		$styles .= '.fsfw-full-progress-bar .fsfw-progress-bar-inner, 
-								.fsfw-mini-progress-bar .fsfw-progress-bar-inner { 
+		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-bar-inner, 
+								.rs_free_shipping-mini-progress-bar .rs_free_shipping-progress-bar-inner { 
 									background-color: ' . $bar_progress_color . ';
 									height: 20px;
 								}';
 
-		$styles .= '.fsfw-full-progress-bar .fsfw-progress-text, 
-								.fsfw-mini-progress-bar .fsfw-progress-text { 
+		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-text, 
+								.rs_free_shipping-mini-progress-bar .rs_free_shipping-progress-text { 
 									color: ' . $bar_content_color . '; 
 								}';
 
-		$styles .= '.fsfw-full-progress-bar .fsfw-progress-text .amount, 
-									.fsfw-mini-progress-bar .fsfw-progress-text .amount { 
+		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-text .amount, 
+									.rs_free_shipping-mini-progress-bar .rs_free_shipping-progress-text .amount { 
 									font-weight: 500;
 								}';
 
@@ -216,7 +216,7 @@ class Progress_Bar {
 	 * @param  array $fragments Existing fragments.
 	 * @return array            Modified fragments.
 	 */
-	public function fsfw_full_progress_bar_fragments( $fragments ) {
+	public function rs_free_shipping_full_progress_bar_fragments( $fragments ) {
 		return $fragments;
 	}
 }

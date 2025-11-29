@@ -2,45 +2,44 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Really Simple Free Shipping for WooCommerce 0.3.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rs-free-shipping-for-woo-premium\n"
+"Project-Id-Version: Really Simple Free Shipping 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/really-simple-free-shipping\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-10-25T19:06:51+00:00\n"
+"POT-Creation-Date: 2025-11-29T11:55:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
-"X-Domain: rs-free-shipping-for-woo-premium\n"
+"X-Domain: really-simple-free-shipping\n"
 
 #. Plugin Name of the plugin
-#: rs-free-shipping-for-woo-premium.php
-#: includes/Settings/Views/html-admin-settings.php:26
-msgid "Really Simple Free Shipping for WooCommerce"
+#: really-simple-free-shipping.php
+msgid "Really Simple Free Shipping"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: rs-free-shipping-for-woo-premium.php
-msgid "https://jetixwp.com/plugins/rs-free-shipping-for-woocommerce"
+#: really-simple-free-shipping.php
+msgid "https://github.com/JetixWP/really-simple-free-shipping"
 msgstr ""
 
 #. Description of the plugin
-#: rs-free-shipping-for-woo-premium.php
+#: really-simple-free-shipping.php
 msgid "Set up free shipping for multiple or specific products in WooCommerce."
 msgstr ""
 
 #. Author of the plugin
-#: rs-free-shipping-for-woo-premium.php
+#: really-simple-free-shipping.php
 msgid "JetixWP Plugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: rs-free-shipping-for-woo-premium.php
+#: really-simple-free-shipping.php
 msgid "https://jetixwp.com"
 msgstr ""
 
-#: includes/class-plugin.php:140
+#: includes/class-plugin.php:127
 msgid "Settings"
 msgstr ""
 
@@ -60,30 +59,31 @@ msgstr ""
 msgid "Use this image"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:278
-#: includes/Settings/class-admin-settings.php:345
+#: includes/Settings/class-admin-settings.php:279
+#: includes/Settings/class-admin-settings.php:346
 msgid "Pro"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:279
-#: includes/Settings/class-admin-settings.php:502
+#: includes/Settings/class-admin-settings.php:280
+#: includes/Settings/class-admin-settings.php:503
 msgid "Checkout Pro now"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:533
+#: includes/Settings/class-admin-settings.php:534
+#: includes/Settings/class-admin-settings.php:562
 msgid "Change Image"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:534
+#: includes/Settings/class-admin-settings.php:535
 msgid "Revert to Default"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:688
-#: includes/Settings/class-admin-settings.php:753
+#: includes/Settings/class-admin-settings.php:689
+#: includes/Settings/class-admin-settings.php:754
 msgid "Toggle"
 msgstr ""
 
-#: includes/Settings/class-admin-settings.php:791
+#: includes/Settings/class-admin-settings.php:792
 msgid "Copy"
 msgstr ""
 
@@ -348,7 +348,11 @@ msgstr ""
 msgid "Show progress text even after free shipping is available."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings.php:67
+#: includes/Settings/Views/html-admin-settings.php:26
+msgid "Really Simple Free Shipping for WooCommerce"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings.php:66
 msgid "Save changes"
 msgstr ""
 
@@ -356,46 +360,46 @@ msgstr ""
 msgid "Security check failed"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:30
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:37
 msgid "(JetixWP) Free Shipping – Selected Items"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:31
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:38
 msgid "Free shipping when any selected product is in the cart, which can be set at JetixWP > Free Shipping for Woo."
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:41
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:48
 msgid "Method Title"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:43
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:50
 msgid "Displayed during checkout"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:44
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:51
 msgid "Free Shipping (Selected Items)"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:47
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:54
 msgid "Minimum Order Amount"
 msgstr ""
 
-#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:50
+#: includes/WooCommerce/Shipping/class-wc-free-shipping-selected-products.php:57
 msgid "Amount required for this method to be available. This option is used with \"Selected Products with Minimum Cart Value\" Setting at JetixWP > Free Shipping for Woo."
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:98
+#: really-simple-free-shipping.php:48
 msgid "Free Shipping for WooCommerce is not working because you need to activate the WooCommerce plugin."
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:99
+#: really-simple-free-shipping.php:49
 msgid "Activate WooCommerce Now"
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:107
+#: really-simple-free-shipping.php:57
 msgid "Free Shipping for WooCommerce is not working because you need to install the WooCommerce plugin."
 msgstr ""
 
-#: rs-free-shipping-for-woo-premium.php:108
+#: really-simple-free-shipping.php:58
 msgid "Install WooCommerce Now"
 msgstr ""

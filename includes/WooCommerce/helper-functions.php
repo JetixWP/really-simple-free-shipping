@@ -2,12 +2,12 @@
 /**
  * Helper functions for WooCommerce.
  *
- * @package FSFW\WooCommerce
+ * @package RS_Free_Shipping\WooCommerce
  */
 
-namespace FSFW\WooCommerce;
+namespace RS_Free_Shipping\WooCommerce;
 
-use FSFW\Options;
+use RS_Free_Shipping\Options;
 use WC_Shipping_Free_Shipping;
 use WC_Shipping_Zones;
 use function WC;

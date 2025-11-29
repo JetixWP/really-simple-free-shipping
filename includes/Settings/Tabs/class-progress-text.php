@@ -2,10 +2,10 @@
 /**
  * Free Shipping Progress Text Settings
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Settings;
+namespace RS_Free_Shipping\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class ProgressText extends Settings_Page {
 	 */
 	public function __construct() {
 		$this->id    = 'progress-text';
-		$this->label = __( 'Progress Text', 'rs-free-shipping-for-woo-premium' );
+		$this->label = __( 'Progress Text', 'really-simple-free-shipping' );
 
 		parent::__construct();
 	}
@@ -36,19 +36,19 @@ class ProgressText extends Settings_Page {
 		$settings = array(
 			array(
 				'type' => 'title',
-				'title' => esc_html__( 'Progress Text', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Progress Text', 'really-simple-free-shipping' ),
 			),
 			array(
 				'type' => 'checkbox',
 				'id' => 'progress_text_enabled',
-				'title' => esc_html__( 'Enable Progress Text', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Enable progress text for free shipping.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Enable Progress Text', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Enable progress text for free shipping.', 'really-simple-free-shipping' ),
 			),
 			array(
 				'type' => 'code',
 				'id'   => 'progress_text_shortcode',
-				'title' => esc_html__( 'Shortcode', 'rs-free-shipping-for-woo-premium' ),
-				'value' => '[fsfw_progress_text]',
+				'title' => esc_html__( 'Shortcode', 'really-simple-free-shipping' ),
+				'value' => '[rs_free_shipping_progress_text]',
 				'has_copy' => true,
 				'disabled' => true,
 			),
@@ -57,7 +57,7 @@ class ProgressText extends Settings_Page {
 			),
 			array(
 				'type' => 'title',
-				'title' => esc_html__( 'Notice Content', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Notice Content', 'really-simple-free-shipping' ),
 				'desc'  => 'Placeholders available in all of the fields below: <br> 
 				{goal_counter} - Shows the amount left to reach the free shipping goal.<br>
 				{goal_counter_percentage} - Shows the percentage reached of the free shipping goal.<br>
@@ -66,36 +66,36 @@ class ProgressText extends Settings_Page {
 				',
 			),
 			array(
-				'title'   => esc_html__( 'Goal Counter Content', 'rs-free-shipping-for-woo-premium' ),
+				'title'   => esc_html__( 'Goal Counter Content', 'really-simple-free-shipping' ),
 				'id'      => 'progress_text_goal_counter_content',
 				'type'    => 'textarea',
-				'default' => __( '{goal_counter} left for free-shipping goal!', 'rs-free-shipping-for-woo-premium' ),
+				'default' => __( '{goal_counter} left for free-shipping goal!', 'really-simple-free-shipping' ),
 			),
 			array(
-				'title'   => esc_html__( 'Free Shipping Available Content', 'rs-free-shipping-for-woo-premium' ),
+				'title'   => esc_html__( 'Free Shipping Available Content', 'really-simple-free-shipping' ),
 				'id'      => 'progress_text_free_shipping_available_content',
 				'type'    => 'textarea',
-				'default' => __( 'Yayy! Free Shipping is now available!', 'rs-free-shipping-for-woo-premium' ),
+				'default' => __( 'Yayy! Free Shipping is now available!', 'really-simple-free-shipping' ),
 			),
 			array(
 				'type' => 'sectionend',
 			),
 			array(
 				'type'    => 'title',
-				'title'   => esc_html__( 'Toggles', 'rs-free-shipping-for-woo-premium' ),
+				'title'   => esc_html__( 'Toggles', 'really-simple-free-shipping' ),
 			),
 			array(
 				'type'    => 'checkbox',
 				'id'      => 'progress_text_show_if_empty_cart',
-				'title'   => esc_html__( 'Show when Cart is Empty', 'rs-free-shipping-for-woo-premium' ),
-				'desc'    => esc_html__( 'Show progress text even if cart is empty.', 'rs-free-shipping-for-woo-premium' ),
+				'title'   => esc_html__( 'Show when Cart is Empty', 'really-simple-free-shipping' ),
+				'desc'    => esc_html__( 'Show progress text even if cart is empty.', 'really-simple-free-shipping' ),
 				'default' => true,
 			),
 			array(
 				'type'    => 'checkbox',
 				'id'      => 'progress_text_show_when_goal_reached',
-				'title'   => esc_html__( 'Show when Goal is Reached', 'rs-free-shipping-for-woo-premium' ),
-				'desc'    => esc_html__( 'Show progress text even after free shipping is available.', 'rs-free-shipping-for-woo-premium' ),
+				'title'   => esc_html__( 'Show when Goal is Reached', 'really-simple-free-shipping' ),
+				'desc'    => esc_html__( 'Show progress text even after free shipping is available.', 'really-simple-free-shipping' ),
 				'default' => true,
 			),
 			array(
@@ -104,11 +104,11 @@ class ProgressText extends Settings_Page {
 		);
 
 		$settings = apply_filters(
-			'fsfw_general_settings',
+			'rs_free_shipping_general_settings',
 			$settings
 		);
 
-		return apply_filters( 'fsfw_get_settings_' . $this->id, $settings );
+		return apply_filters( 'rs_free_shipping_get_settings_' . $this->id, $settings );
 	}
 
 	/**
@@ -121,7 +121,7 @@ class ProgressText extends Settings_Page {
 
 		Admin_Settings::save_fields( $settings );
 		if ( $current_section ) {
-			do_action( 'fsfw_update_options_' . $this->id . '_' . $current_section );
+			do_action( 'rs_free_shipping_update_options_' . $this->id . '_' . $current_section );
 		}
 	}
 }

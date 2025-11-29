@@ -1,32 +1,31 @@
 {
-  "name": "rs-free-shipping-for-woo-premium",
-  "version": "0.3.0",
+  "name": "really-simple-free-shipping",
+  "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "plugin-zip": "composer install --no-dev && wp-scripts plugin-zip",
+    "package": "wp-scripts plugin-zip",
     "packages-update": "wp-scripts packages-update",
-    "plugin-translate": "wp i18n make-pot . ./languages/rs-free-shipping-for-woo-premium.pot"
+    "translate": "wp i18n make-pot . ./languages/really-simple-free-shipping.pot"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jetixwp/rs-free-shipping-for-woo-premium.git"
+    "url": "git+https://github.com/jetixwp/really-simple-free-shipping.git"
   },
   "author": "JetixWP",
   "license": "GPL-3.0-only",
   "bugs": {
-    "url": "https://github.com/jetixwp/rs-free-shipping-for-woo-premium/issues"
+    "url": "https://github.com/jetixwp/really-simple-free-shipping/issues"
   },
-  "homepage": "https://jetixwp.com/plugins/rs-free-shipping-for-woo-premium",
+  "homepage": "https://jetixwp.com/plugins/really-simple-free-shipping",
   "devDependencies": {
     "@wordpress/scripts": "^30.17.0"
   },
   "files": [
     "assets",
     "includes",
-    "vendor",
     "languages",
     "readme.txt",
-    "rs-free-shipping-for-woo-premium.php"
+    "really-simple-free-shipping.php"
   ]
 }

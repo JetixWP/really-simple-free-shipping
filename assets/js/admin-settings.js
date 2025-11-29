@@ -1,9 +1,9 @@
 /**
  * Admin settings script.
  *
- * { global, fsfw_settings_data }
+ * { global, rs_free_shipping_settings_data }
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
 ( function( $, data ) {
@@ -20,7 +20,7 @@
 						}
 					);
 
-					$( '.fsfw-nav-tab-wrapper a' ).click(
+					$( '.rs_free_shipping-nav-tab-wrapper a' ).click(
 						function() {
 							if ( changed ) {
 								window.onbeforeunload = function() {
@@ -41,7 +41,7 @@
 			);
 
 			// Select all/none.
-			$( '.fsfw' ).on(
+			$( '.rs_free_shipping' ).on(
 				'click',
 				'.select_all',
 				function() {
@@ -57,7 +57,7 @@
 				}
 			);
 
-			$( '.fsfw' ).on(
+			$( '.rs_free_shipping' ).on(
 				'click',
 				'.select_none',
 				function() {
@@ -100,7 +100,7 @@
 			$( '.color-field' ).wpColorPicker();
 
 			// Initialize Select2.
-			$( '.fsfw-multi-select' ).select2();
+			$( '.rs_free_shipping-multi-select' ).select2();
 
 			// Initialize Copy to Clipboard.
 			$( document ).on( 'click', '.copy-to-clipboard', function( e ) {
@@ -158,4 +158,4 @@
     } );
 		}
 	);
-}( jQuery, fsfw_settings_data ) );
+}( jQuery, rs_free_shipping_settings_data ) );

@@ -2,52 +2,51 @@
 /**
  * Admin View: Settings
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Settings\Views;
+namespace RS_Free_Shipping\Settings\Views;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$tab_exists        = isset( $tabs[ $current_tab ] ) || has_action( 'fsfw_sections_' . $current_tab ) || has_action( 'fsfw_settings_' . $current_tab ) || has_action( 'fsfw_settings_tabs_' . $current_tab );
+$tab_exists        = isset( $tabs[ $current_tab ] ) || has_action( 'rs_free_shipping_sections_' . $current_tab ) || has_action( 'rs_free_shipping_settings_' . $current_tab ) || has_action( 'rs_free_shipping_settings_tabs_' . $current_tab );
 $current_tab_label = isset( $tabs[ $current_tab ] ) ? $tabs[ $current_tab ] : '';
 
 if ( ! $tab_exists ) {
-	wp_safe_redirect( admin_url( 'admin.php?page=rs-fsfw-settings' ) );
+	wp_safe_redirect( admin_url( 'admin.php?page=rs-free-shipping-settings' ) );
 	exit;
 }
 ?>
-<div class="wrap fsfw <?php echo esc_attr( $current_tab ); ?>">
+<div class="wrap rs_free_shipping <?php echo esc_attr( $current_tab ); ?>">
 	<div class="plugin-header">
 		<div class="plugin-header-wrap">
 			<div class="plugin-info">
-				<h1 class="menu-title"><?php esc_html_e( 'Really Simple Free Shipping for WooCommerce', 'rs-free-shipping-for-woo-premium' ); ?></h1>
-				<span class="fsfw-premium" style="padding:3px 6px;color:#fff;background-color:#588157;border-radius:4px;">Premium</span>
-				<?php do_action( 'fsfw_extend_plugin_header' ); ?>
+				<h1 class="menu-title"><?php esc_html_e( 'Really Simple Free Shipping for WooCommerce', 'really-simple-free-shipping' ); ?></h1>
+				<?php do_action( 'rs_free_shipping_extend_plugin_header' ); ?>
 				<div class="plugin-version">
-					<span>v<?php echo esc_html( FSFW_VERSION ); ?></span>
+					<span>v<?php echo esc_html( RS_FREE_SHIPPING_VERSION ); ?></span>
 				</div>
 			</div>
 
 			<div class="brand-info">
-				<a href="https://jetixwp.com?utm_campaign=settings-header&utm_source=fsfw-plugin" target="_blank"><img class="brand-logo" src="<?php echo esc_url( FSFW_PLUGIN_URL . 'assets/images/jwp-icon-dark.svg' ); ?>" alt="FSFW"></a>
+				<a href="https://jetixwp.com?utm_campaign=settings-header&utm_source=rs_free_shipping-plugin" target="_blank"><img class="brand-logo" src="<?php echo esc_url( RS_FREE_SHIPPING_PLUGIN_URL . 'assets/images/jwp-icon-dark.svg' ); ?>" alt="ReallySimpleFreeShipping"></a>
 			</div>
 		</div>
 	</div>
-	<div class="fsfw-wrapper">
-		<form method="<?php echo esc_attr( apply_filters( 'fsfw_settings_form_method_tab_' . $current_tab, 'post' ) ); ?>" id="mainform" action="" enctype="multipart/form-data">
+	<div class="rs_free_shipping-wrapper">
+		<form method="<?php echo esc_attr( apply_filters( 'rs_free_shipping_settings_form_method_tab_' . $current_tab, 'post' ) ); ?>" id="mainform" action="" enctype="multipart/form-data">
 
 			<div class="nav-content">
-				<nav class="nav-tab-wrapper fsfw-nav-tab-wrapper">
+				<nav class="nav-tab-wrapper rs_free_shipping-nav-tab-wrapper">
 					<?php
 
 					foreach ( $tabs as $slug => $label ) {
-						echo '<a href="' . esc_html( admin_url( 'admin.php?page=rs-fsfw-settings&tab=' . esc_attr( $slug ) ) ) . '" class="nav-tab ' . ( $current_tab === $slug ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
+						echo '<a href="' . esc_html( admin_url( 'admin.php?page=rs-free-shipping-settings&tab=' . esc_attr( $slug ) ) ) . '" class="nav-tab ' . ( $current_tab === $slug ? 'nav-tab-active' : '' ) . '">' . esc_html( $label ) . '</a>';
 					}
 
-					do_action( 'fsfw_settings_tabs' );
+					do_action( 'rs_free_shipping_settings_tabs' );
 
 					?>
 				</nav>
@@ -56,17 +55,17 @@ if ( ! $tab_exists ) {
 				<div class="content">
 					<h1 class="screen-reader-text"><?php echo esc_html( $current_tab_label ); ?></h1>
 					<?php
-					do_action( 'fsfw_sections_' . $current_tab );
+					do_action( 'rs_free_shipping_sections_' . $current_tab );
 
 					self::show_messages();
 
-					do_action( 'fsfw_settings_' . $current_tab );
+					do_action( 'rs_free_shipping_settings_' . $current_tab );
 					?>
 					<p class="submit">
 						<?php if ( empty( $GLOBALS['hide_save_button'] ) ) : ?>
-							<button name="save" class="button-primary fsfw-save-button" type="submit" value="<?php esc_attr_e( 'Save changes', 'rs-free-shipping-for-woo-premium' ); ?>"><?php esc_html_e( 'Save changes', 'rs-free-shipping-for-woo-premium' ); ?></button>
+							<button name="save" class="button-primary rs_free_shipping-save-button" type="submit" value="<?php esc_attr_e( 'Save changes', 'really-simple-free-shipping' ); ?>"><?php esc_html_e( 'Save changes', 'really-simple-free-shipping' ); ?></button>
 						<?php endif; ?>
-						<?php wp_nonce_field( 'rs-fsfw-settings' ); ?>
+						<?php wp_nonce_field( 'rs-free-shipping-settings' ); ?>
 					</p>
 				</div>
 
@@ -81,7 +80,7 @@ if ( ! $tab_exists ) {
 							<p class="desc">If you like this plugin, you will absolutely love our other plugins.</p>
 						</div>
 						<div>
-							<a class="button button-primary" href="https://jetixwp.com/plugins?utm_campaign=settings-sidebar&utm_source=fsfw-plugin" target="_blank">✨ View all Plugins</a>
+							<a class="button button-primary" href="https://jetixwp.com/plugins?utm_campaign=settings-sidebar&utm_source=rs_free_shipping-plugin" target="_blank">✨ View all Plugins</a>
 						</div>
 						<div>
 							<p><em>Thank you for using our Free Shipping addon for WooCommerce again, you are not just any supporter but truly the founders of our small but mighty product agency.</em></p>
@@ -89,19 +88,7 @@ if ( ! $tab_exists ) {
 						</div>
 					</div>
 
-					<div class="help-box">
-						<div>
-							<h3>🙋‍ Looking for help or account info?</h3>
-
-						</div>
-
-						<div>
-							<a class="button button-secondary" href="<?php echo admin_url( 'admin.php?page=rs-fsfw-settings-account' ); ?>">Account</a>
-							<a class="button button-secondary" href="<?php echo admin_url( 'admin.php?page=rs-fsfw-settings-contact' ); ?>">Create a Support Request</a>
-						</div>
-					</div>
-
-					<?php do_action( 'fsfw_extend_settings_sidebar' ); ?>
+					<?php do_action( 'rs_free_shipping_extend_settings_sidebar' ); ?>
 				</div>
 			</div>
 		</form>
