@@ -2,15 +2,15 @@
 Contributors: jetixwp, lushkant
 Requires at least: 6.0
 Requires PHP: 8.0
-Tested up to: 6.8.3
+Tested up to: 6.8
 Stable tag: 1.0.0
 WC requires at least: 7.0
-WC tested up to: 10.3.3
+WC tested up to: 10.3.5
 Tags: shipping, woocommerce, free shipping, product shipping
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Really Simple Free Shipping for WooCommerce products extends default free shipping workflow of WooCommerce to conditionally apply free shipping on multiple products and more.
+Really Simple Free Shipping extends default free shipping workflow of WooCommerce to conditionally apply free shipping on multiple products and more.
 
 == Description ==
 
@@ -25,7 +25,7 @@ This section describes how to install the plugin and get it working. e.g.
 == Frequently Asked Questions ==
 
 = Where can I get help? =
-You can get help by reaching out to support@jetixwp.com.
+You can get help by submitting your issue in the plugin forums.
 
 == Screenshots ==
 

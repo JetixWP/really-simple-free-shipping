@@ -85,9 +85,6 @@ final class Plugin {
 	 * @return void
 	 */
 	public function register() {
-		// Load translation.
-		$this->load_plugin_textdomain();
-
 		// Register Settings.
 		$this->settings_manager = new Register_Settings();
 
@@ -100,16 +97,6 @@ final class Plugin {
 		// Register action links.
 		add_filter( 'network_admin_plugin_action_links_' . RS_FREE_SHIPPING_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
 		add_filter( 'plugin_action_links_' . RS_FREE_SHIPPING_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
-	}
-
-	/**
-	 *
-	 * Load translation domain & files.
-	 *
-	 * @return void
-	 */
-	public function load_plugin_textdomain() {
-		load_plugin_textdomain( 'really-simple-free-shipping', false, dirname( RS_FREE_SHIPPING_PLUGIN_BASE ) . '/languages/' );
 	}
 
 	/**

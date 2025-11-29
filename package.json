@@ -6,7 +6,7 @@
   "scripts": {
     "package": "wp-scripts plugin-zip",
     "packages-update": "wp-scripts packages-update",
-    "plugin-translate": "wp i18n make-pot . ./languages/really-simple-free-shipping.pot"
+    "translate": "wp i18n make-pot . ./languages/really-simple-free-shipping.pot"
   },
   "repository": {
     "type": "git",
