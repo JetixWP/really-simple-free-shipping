@@ -2,15 +2,15 @@
 /**
  * Progress Bar Shortcode class.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Shortcodes;
+namespace RS_Free_Shipping\Shortcodes;
 
-use FSFW\Options;
-use function FSFW\WooCommerce\get_cart_total;
-use function FSFW\WooCommerce\get_minimum_free_shipping_amount;
-use function FSFW\WooCommerce\has_selected_products_in_cart_contents;
+use RS_Free_Shipping\Options;
+use function RS_Free_Shipping\WooCommerce\get_cart_total;
+use function RS_Free_Shipping\WooCommerce\get_minimum_free_shipping_amount;
+use function RS_Free_Shipping\WooCommerce\has_selected_products_in_cart_contents;
 use function WC;
 use function wc_price;
 
@@ -41,8 +41,8 @@ class Progress_Bar_Shortcode {
 	 * Setup hooks.
 	 */
 	public function setup_hooks() {
-		add_shortcode( 'fsfw_progress_bar', array( $this, 'progress_bar_shortcode' ) );
-		add_shortcode( 'fsfw_mini_progress_bar', array( $this, 'mini_progress_bar_shortcode' ) );
+		add_shortcode( 'rs_free_shipping_progress_bar', array( $this, 'progress_bar_shortcode' ) );
+		add_shortcode( 'rs_free_shipping_mini_progress_bar', array( $this, 'mini_progress_bar_shortcode' ) );
 	}
 
 	/**
@@ -83,7 +83,7 @@ class Progress_Bar_Shortcode {
 		$percent = max( 0, min( 100, $percent ) );
 
 		// Prepare attribute-safe values.
-		$bar_class  = 'fsfw-progress-bar';
+		$bar_class  = 'rs_free_shipping-progress-bar';
 		if ( $percent >= 100 || $force_target_reached ) {
 			$bar_class .= ' is-complete';
 			$percent    = 100;
@@ -93,7 +93,7 @@ class Progress_Bar_Shortcode {
 
 		// Build the markup.
 		return sprintf(
-			'<div class="%1$s"><div class="fsfw-progress-bar-inner" style="width:%2$s;"></div></div>',
+			'<div class="%1$s"><div class="rs_free_shipping-progress-bar-inner" style="width:%2$s;"></div></div>',
 			esc_attr( $bar_class ),
 			esc_attr( $width_attr )
 		);
@@ -122,7 +122,7 @@ class Progress_Bar_Shortcode {
 				'additional_classes' => '',
 			),
 			$atts,
-			'fsfw_mini_progress_bar'
+			'rs_free_shipping_mini_progress_bar'
 		);
 
 		// Get cart.
@@ -170,7 +170,7 @@ class Progress_Bar_Shortcode {
 			return '';
 		}
 
-		$progress_bar = '<div class="fsfw-mini-progress-bar ' . esc_attr( $atts['additional_classes'] ) . '"><div class="fsfw-progress-bar-wrapper">' . self::render_progress_bar( $current_cart_total, $goal_total, $goal_reached ) . '</div></div>';
+		$progress_bar = '<div class="rs_free_shipping-mini-progress-bar ' . esc_attr( $atts['additional_classes'] ) . '"><div class="rs_free_shipping-progress-bar-wrapper">' . self::render_progress_bar( $current_cart_total, $goal_total, $goal_reached ) . '</div></div>';
 
 		return $progress_bar;
 	}
@@ -198,7 +198,7 @@ class Progress_Bar_Shortcode {
 				'additional_classes' => '',
 			),
 			$atts,
-			'fsfw_progress_bar'
+			'rs_free_shipping_progress_bar'
 		);
 
 		// Get cart.
@@ -218,8 +218,8 @@ class Progress_Bar_Shortcode {
 		$goal_reached = false;
 
 		// Text/content to display.
-		$goal_counter_content = $options->get( 'progress_bar_goal_counter_content', __( '{goal_counter} left for free-shipping goal!', 'rs-free-shipping-for-woo-premium' ) );
-		$free_shipping_available_content = $options->get( 'progress_bar_free_shipping_available_content', __( 'Yayy! Free Shipping is now available!', 'rs-free-shipping-for-woo-premium' ) );
+		$goal_counter_content = $options->get( 'progress_bar_goal_counter_content', __( '{goal_counter} left for free-shipping goal!', 'really-simple-free-shipping' ) );
+		$free_shipping_available_content = $options->get( 'progress_bar_free_shipping_available_content', __( 'Yayy! Free Shipping is now available!', 'really-simple-free-shipping' ) );
 
 		// Check minimum order amount.
 		$minimum_free_shipping_amount = get_minimum_free_shipping_amount();
@@ -268,10 +268,10 @@ class Progress_Bar_Shortcode {
 		}
 
 		// Progress bar.
-		$progress_bar = '<div class="fsfw-full-progress-bar ' . esc_attr( $atts['additional_classes'] ) . '"> <div class="fsfw-progress-bar-wrapper">';
+		$progress_bar = '<div class="rs_free_shipping-full-progress-bar ' . esc_attr( $atts['additional_classes'] ) . '"> <div class="rs_free_shipping-progress-bar-wrapper">';
 
 		if ( ! empty( $progress_text ) ) {
-			$progress_bar .= '<p class="fsfw-progress-text">' . $progress_text . '</p>';
+			$progress_bar .= '<p class="rs_free_shipping-progress-text">' . $progress_text . '</p>';
 		}
 
 		$progress_bar .= self::render_progress_bar( $current_cart_total, $goal_total, $goal_reached ) . '</div></div>';

@@ -2,17 +2,17 @@
 /**
  * Main plugin class.
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW;
+namespace RS_Free_Shipping;
 
-use FSFW\Settings\Register_Settings;
-use FSFW\Shortcodes\Register_Shortcodes;
-use FSFW\WooCommerce\Init_Woo;
+use RS_Free_Shipping\Settings\Register_Settings;
+use RS_Free_Shipping\Shortcodes\Register_Shortcodes;
+use RS_Free_Shipping\WooCommerce\Init_Woo;
 
 /**
- * Class FSFW\Plugin.
+ * Class RS_Free_Shipping\Plugin.
  */
 final class Plugin {
 	/**
@@ -67,13 +67,13 @@ final class Plugin {
 		if ( is_null( self::$instance ) ) {
 			self::$instance = new self();
 			/**
-			 * FSFW loaded.
+			 * ReallySimpleFreeShipping loaded.
 			 *
-			 * Fires when FSFW is fully loaded and instantiated.
+			 * Fires when ReallySimpleFreeShipping is fully loaded and instantiated.
 			 *
 			 * @since 0.1.0
 			 */
-			do_action( 'fsfw_loaded' );
+			do_action( 'rs_free_shipping_loaded' );
 		}
 
 		return self::$instance;
@@ -98,8 +98,8 @@ final class Plugin {
 		$this->shortcodes_manager = new Register_Shortcodes();
 
 		// Register action links.
-		add_filter( 'network_admin_plugin_action_links_' . FSFW_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
-		add_filter( 'plugin_action_links_' . FSFW_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
+		add_filter( 'network_admin_plugin_action_links_' . RS_FREE_SHIPPING_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
+		add_filter( 'plugin_action_links_' . RS_FREE_SHIPPING_PLUGIN_BASE, array( $this, 'filter_plugin_action_links' ) );
 	}
 
 	/**
@@ -109,7 +109,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_plugin_textdomain() {
-		load_plugin_textdomain( 'rs-free-shipping-for-woo-premium', false, dirname( FSFW_PLUGIN_BASE ) . '/languages/' );
+		load_plugin_textdomain( 'really-simple-free-shipping', false, dirname( RS_FREE_SHIPPING_PLUGIN_BASE ) . '/languages/' );
 	}
 
 	/**
@@ -118,11 +118,11 @@ final class Plugin {
 	 * @return void
 	 */
 	public function includes() {
-		require_once FSFW_PLUGIN_DIR . 'includes/helpers.php';
-		require_once FSFW_PLUGIN_DIR . 'includes/class-options.php';
-		require_once FSFW_PLUGIN_DIR . 'includes/Settings/class-register-settings.php';
-		require_once FSFW_PLUGIN_DIR . 'includes/WooCommerce/class-init-woo.php';
-		require_once FSFW_PLUGIN_DIR . 'includes/Shortcodes/class-register-shortcodes.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/helpers.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/class-options.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/Settings/class-register-settings.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/WooCommerce/class-init-woo.php';
+		require_once RS_FREE_SHIPPING_PLUGIN_DIR . 'includes/Shortcodes/class-register-shortcodes.php';
 	}
 
 	/**
@@ -133,11 +133,11 @@ final class Plugin {
 	 * @return array
 	 */
 	public function filter_plugin_action_links( array $actions ) {
-		$settings_url = admin_url( 'admin.php?page=rs-fsfw-settings' );
+		$settings_url = admin_url( 'admin.php?page=rs-free-shipping-settings' );
 
 		return array_merge(
 			array(
-				'settings' => "<a href='{$settings_url}'>" . esc_html__( 'Settings', 'rs-free-shipping-for-woo-premium' ) . '</a>',
+				'settings' => "<a href='{$settings_url}'>" . esc_html__( 'Settings', 'really-simple-free-shipping' ) . '</a>',
 			),
 			$actions
 		);

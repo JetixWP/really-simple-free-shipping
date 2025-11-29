@@ -2,10 +2,10 @@
 /**
  * Advanced Text Settings
  *
- * @package FSFW
+ * @package ReallySimpleFreeShipping
  */
 
-namespace FSFW\Settings;
+namespace RS_Free_Shipping\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class Advanced extends Settings_Page {
 	 */
 	public function __construct() {
 		$this->id    = 'calculation';
-		$this->label = __( 'Calculation & More', 'rs-free-shipping-for-woo-premium' );
+		$this->label = __( 'Calculation & More', 'really-simple-free-shipping' );
 
 		parent::__construct();
 	}
@@ -38,59 +38,59 @@ class Advanced extends Settings_Page {
 		$settings = array(
 			array(
 				'type' => 'title',
-				'title' => esc_html__( 'Calculation', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Calculation', 'really-simple-free-shipping' ),
 			),
 			array(
-				'title' => esc_html__( 'Cart total method', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Cart total method', 'really-simple-free-shipping' ),
 				'id'    => 'calculation_cart_total_method',
 				'type'  => 'select',
 				'default' => 'cart_subtotal',
 				'options' => array(
-					'cart_total' => esc_html__( 'Cart total', 'rs-free-shipping-for-woo-premium' ),
-					'cart_subtotal' => esc_html__( 'Cart displayed subtotal', 'rs-free-shipping-for-woo-premium' ),
-					'cart_contents_total' => esc_html__( 'Cart contents total', 'rs-free-shipping-for-woo-premium' ),
+					'cart_total' => esc_html__( 'Cart total', 'really-simple-free-shipping' ),
+					'cart_subtotal' => esc_html__( 'Cart displayed subtotal', 'really-simple-free-shipping' ),
+					'cart_contents_total' => esc_html__( 'Cart contents total', 'really-simple-free-shipping' ),
 				),
 			),
 			array(
 				'type' => 'checkbox',
 				'id' => 'calculation_exclude_shipping',
-				'title' => esc_html__( 'Exclude Shipping', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Exclude shipping cost at cart total calculation.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Exclude Shipping', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Exclude shipping cost at cart total calculation.', 'really-simple-free-shipping' ),
 				'default' => false,
 			),
 			array(
 				'type' => 'checkbox',
 				'id' => 'calculation_exclude_shipping_taxes',
-				'title' => esc_html__( 'Exclude Shipping Taxes', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Exclude shipping tax cost at cart total calculation.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Exclude Shipping Taxes', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Exclude shipping tax cost at cart total calculation.', 'really-simple-free-shipping' ),
 				'default' => false,
 			),
 			array(
 				'type' => 'checkbox',
 				'id' => 'calculation_exclude_discounts',
-				'title' => esc_html__( 'Exclude Discounts', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Exclude any discounts at cart total calculation.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Exclude Discounts', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Exclude any discounts at cart total calculation.', 'really-simple-free-shipping' ),
 				'default' => true,
 			),
 			array(
 				'type' => 'checkbox',
 				'id' => 'calculation_manual_min_cart_value_enabled',
-				'title' => esc_html__( 'Override Min Cart Value', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Manually set the minimum cart value for free shipping and progress bars.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Override Min Cart Value', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Manually set the minimum cart value for free shipping and progress bars.', 'really-simple-free-shipping' ),
 				'default' => false,
 			),
 			array(
 				'type' => 'number',
 				'id' => 'calculation_manual_min_cart_value',
-				'title' => esc_html__( 'Manual Min Cart Value', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Manually set the minimum cart value for free shipping and progress bars.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Manual Min Cart Value', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Manually set the minimum cart value for free shipping and progress bars.', 'really-simple-free-shipping' ),
 				'default' => 0,
 			),
 			array(
 				'type' => 'checkbox',
 				'id' => 'calculation_check_free_shipping',
-				'title' => esc_html__( 'Check Other Free Shipping Methods', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Checks for other available free shipping methods and uses them if available.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Check Other Free Shipping Methods', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Checks for other available free shipping methods and uses them if available.', 'really-simple-free-shipping' ),
 				'default' => false,
 			),
 			array(
@@ -98,23 +98,23 @@ class Advanced extends Settings_Page {
 			),
 			array(
 				'type' => 'title',
-				'title' => esc_html__( 'Hide Other Shipping Methods', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Hide Other Shipping Methods', 'really-simple-free-shipping' ),
 			),
 			array(
 				'type' => 'checkbox',
 				'id' => 'calculation_hide_other_shipping_methods',
-				'title' => esc_html__( 'Hide Other Shipping Methods', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Hide other shipping methods when free shipping is reached.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Hide Other Shipping Methods', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Hide other shipping methods when free shipping is reached.', 'really-simple-free-shipping' ),
 				'default' => true,
 			),
 			array(
 				'type' => 'multiselect',
 				'id' => 'calculation_show_shipping_methods',
-				'title' => esc_html__( 'Show Only these Shipping Methods', 'rs-free-shipping-for-woo-premium' ),
-				'desc' => esc_html__( 'Select the shipping methods to show when free shipping is reached. Works when "Hide Other Shipping Methods" is enabled.', 'rs-free-shipping-for-woo-premium' ),
+				'title' => esc_html__( 'Show Only these Shipping Methods', 'really-simple-free-shipping' ),
+				'desc' => esc_html__( 'Select the shipping methods to show when free shipping is reached. Works when "Hide Other Shipping Methods" is enabled.', 'really-simple-free-shipping' ),
 				'default' => array(
 					'free_shipping',
-					'fsfw_free_selected_products',
+					'rs_free_shipping_free_selected_products',
 				),
 				// These options should come from Woo Shipping methods dynamically.
 				'options' => is_array( $shipping_methods ) ? $shipping_methods : array(),
@@ -125,11 +125,11 @@ class Advanced extends Settings_Page {
 		);
 
 		$settings = apply_filters(
-			'fsfw_general_settings',
+			'rs_free_shipping_general_settings',
 			$settings
 		);
 
-		return apply_filters( 'fsfw_get_settings_' . $this->id, $settings );
+		return apply_filters( 'rs_free_shipping_get_settings_' . $this->id, $settings );
 	}
 
 	/**
@@ -142,7 +142,7 @@ class Advanced extends Settings_Page {
 
 		Admin_Settings::save_fields( $settings );
 		if ( $current_section ) {
-			do_action( 'fsfw_update_options_' . $this->id . '_' . $current_section );
+			do_action( 'rs_free_shipping_update_options_' . $this->id . '_' . $current_section );
 		}
 	}
 

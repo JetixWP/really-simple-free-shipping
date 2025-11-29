@@ -2,10 +2,10 @@
 /**
  * Settings Page/Tab
  *
- * @package     FSFW
+ * @package     ReallySimpleFreeShipping
  */
 
-namespace FSFW\Settings;
+namespace RS_Free_Shipping\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -34,10 +34,10 @@ abstract class Settings_Page {
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_filter( 'fsfw_settings_tabs_array', array( $this, 'add_settings_page' ), 20 );
-		add_action( 'fsfw_sections_' . $this->id, array( $this, 'output_sections' ) );
-		add_action( 'fsfw_settings_' . $this->id, array( $this, 'output' ) );
-		add_action( 'fsfw_settings_save_' . $this->id, array( $this, 'save' ) );
+		add_filter( 'rs_free_shipping_settings_tabs_array', array( $this, 'add_settings_page' ), 20 );
+		add_action( 'rs_free_shipping_sections_' . $this->id, array( $this, 'output_sections' ) );
+		add_action( 'rs_free_shipping_settings_' . $this->id, array( $this, 'output' ) );
+		add_action( 'rs_free_shipping_settings_save_' . $this->id, array( $this, 'save' ) );
 	}
 
 	/**
@@ -66,7 +66,7 @@ abstract class Settings_Page {
 	 * @return mixed
 	 */
 	public function add_settings_page( $pages ) {
-		if ( 'extensions' === $this->id && ! has_filter( 'fsfw_get_settings_' . $this->id ) ) {
+		if ( 'extensions' === $this->id && ! has_filter( 'rs_free_shipping_get_settings_' . $this->id ) ) {
 			return $pages;
 		}
 
@@ -81,7 +81,7 @@ abstract class Settings_Page {
 	 * @return array
 	 */
 	public function get_settings() {
-		return apply_filters( 'fsfw_get_settings_' . $this->id, array() );
+		return apply_filters( 'rs_free_shipping_get_settings_' . $this->id, array() );
 	}
 
 	/**
@@ -90,7 +90,7 @@ abstract class Settings_Page {
 	 * @return array
 	 */
 	public function get_sections() {
-		return apply_filters( 'fsfw_get_sections_' . $this->id, array() );
+		return apply_filters( 'rs_free_shipping_get_sections_' . $this->id, array() );
 	}
 
 	/**
@@ -110,7 +110,7 @@ abstract class Settings_Page {
 		$array_keys = array_keys( $sections );
 
 		foreach ( $sections as $id => $label ) {
-			echo '<li><a href="' . esc_url( admin_url( 'admin.php?page=rs-fsfw-settings&tab=' . $this->id . '&section=' . sanitize_title( $id ) ) ) . '" class="' . ( $current_section === $id ? 'current' : '' ) . '">' . esc_html( $label ) . '</a> ' . ( end( $array_keys ) === $id ? '' : '|' ) . ' </li>';
+			echo '<li><a href="' . esc_url( admin_url( 'admin.php?page=rs-free-shipping-settings&tab=' . $this->id . '&section=' . sanitize_title( $id ) ) ) . '" class="' . ( $current_section === $id ? 'current' : '' ) . '">' . esc_html( $label ) . '</a> ' . ( end( $array_keys ) === $id ? '' : '|' ) . ' </li>';
 		}
 
 		echo '</ul><br class="clear" />';
@@ -135,7 +135,7 @@ abstract class Settings_Page {
 		Admin_Settings::save_fields( $settings );
 
 		if ( $current_section ) {
-			do_action( 'fsfw_update_options_' . $this->id . '_' . $current_section );
+			do_action( 'rs_free_shipping_update_options_' . $this->id . '_' . $current_section );
 		}
 	}
 }

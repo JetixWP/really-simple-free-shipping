@@ -5,12 +5,12 @@
 	$(
 		function() {
 			
-			const container = '.fsfw-full-progress-bar-container';
+			const container = '.rs_free_shipping-full-progress-bar-container';
 
 			function refreshPB(){
 				// Re-fetch our custom AJAX
 				$.post( data.ajax_url, {
-					action      : 'fsfw_get_progress_bar',
+					action      : 'rs_free_shipping_get_progress_bar',
 					_ajax_nonce : data.nonce
 				})
 				.done( function(html){
@@ -64,5 +64,5 @@
 			refreshPB();
 		}
 	);
-} )( jQuery, fsfw_pb);
+} )( jQuery, rs_free_shipping_pb);
 
