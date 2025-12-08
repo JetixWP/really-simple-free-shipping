@@ -2,10 +2,10 @@
 Contributors: jetixwp, lushkant
 Requires at least: 6.0
 Requires PHP: 8.0
-Tested up to: 6.8
-Stable tag: 1.0.0
+Tested up to: 6.9
+Stable tag: 1.0.1
 WC requires at least: 7.0
-WC tested up to: 10.3.5
+WC tested up to: 10.3.6
 Tags: shipping, woocommerce, free shipping, product shipping
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -35,6 +35,9 @@ You can get help by submitting your issue in the plugin forums.
 
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix wp.org review issues
 
 = 0.1.0 =
 * Initial release
