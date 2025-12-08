@@ -113,7 +113,7 @@ class Progress_Bar {
 
 		wp_enqueue_style( 'rs_free_shipping-progress-bar' );
 
-		wp_add_inline_style( 'rs_free_shipping-progress-bar', $this->get_front_styles() );
+		wp_add_inline_style( 'rs_free_shipping-progress-bar', wp_kses_post( $this->get_front_styles() ) );
 
 		if ( ! $options->get( 'progress_bar_show_globally', true ) ) {
 			return;
@@ -157,8 +157,8 @@ class Progress_Bar {
 		}
 
 		$bar_background_color = $options->get( 'progress_bar_background_color', '#f0f0f0' );
-		$bar_progress_color = $options->get( 'progress_bar_progress_color', '#000000' );
-		$bar_content_color = $options->get( 'progress_bar_content_color', '#000000' );
+		$bar_progress_color   = $options->get( 'progress_bar_progress_color', '#000000' );
+		$bar_content_color    = $options->get( 'progress_bar_content_color', '#000000' );
 
 		$styles = '';
 
@@ -186,20 +186,20 @@ class Progress_Bar {
 
 		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-bar, 
 								.rs_free_shipping-mini-progress-bar .rs_free_shipping-progress-bar { 
-									background-color: ' . $bar_background_color . ';
+									background-color: ' . esc_html( $bar_background_color ) . ';
 									width: 100%;
 									height: 20px;
 								}';
 
 		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-bar-inner, 
 								.rs_free_shipping-mini-progress-bar .rs_free_shipping-progress-bar-inner { 
-									background-color: ' . $bar_progress_color . ';
+									background-color: ' . esc_html( $bar_progress_color ) . ';
 									height: 20px;
 								}';
 
 		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-text, 
 								.rs_free_shipping-mini-progress-bar .rs_free_shipping-progress-text { 
-									color: ' . $bar_content_color . '; 
+									color: ' . esc_html( $bar_content_color ) . '; 
 								}';
 
 		$styles .= '.rs_free_shipping-full-progress-bar .rs_free_shipping-progress-text .amount, 
