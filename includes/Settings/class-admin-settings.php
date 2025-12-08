@@ -429,7 +429,7 @@ class Admin_Settings {
 				// Select boxes.
 				case 'select':
 				case 'multiselect':
-					$option_value = $value['value'];
+					$option_value  = $value['value'];
 					$section_class = $value['class'] ? 'section-' . sanitize_title( $value['class'] ) : '';
 
 					?>
@@ -543,7 +543,7 @@ class Admin_Settings {
 								placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
 								<?php echo esc_attr( implode( ' ', $custom_attributes ) ); ?>
 								/><?php echo esc_html( $value['suffix'] ); ?>
-								<?php echo $description; // phpcs:ignore. ?>
+								<?php echo wp_kses_post( $description ); ?>
 						</td>
 					</tr>
 					<?php
@@ -561,7 +561,7 @@ class Admin_Settings {
 							<img class="<?php echo esc_attr( $value['type'] ); ?>" id="<?php echo esc_attr( $value['type'] ) . '-' . esc_attr( $value['id'] ); ?>" src="<?php echo esc_url( $image_url ); ?>" />
 							<a href="#" class="disabled"><?php esc_html_e( 'Change Image', 'really-simple-free-shipping' ); ?></a>
 							<?php echo esc_html( $value['suffix'] ); ?>
-							<?php echo $description; // phpcs:ignore. ?>
+							<?php echo wp_kses_post( $description ); ?>
 							<?php echo wp_kses( $pro_link_html, $allowed_html_tags ); ?>
 						</td>
 					</tr>
@@ -633,7 +633,7 @@ class Admin_Settings {
 
 				// Radio inputs.
 				case 'radio':
-					$option_value = $value['value'];
+					$option_value  = $value['value'];
 					$section_class = $value['class'] ? 'section-' . sanitize_title( $value['class'] ) : '';
 					?>
 					<tr valign="top" class="<?php echo esc_attr( $section_class ); ?>">
