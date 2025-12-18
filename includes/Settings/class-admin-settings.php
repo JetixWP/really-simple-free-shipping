@@ -941,13 +941,30 @@ class Admin_Settings {
 				parse_str( $option['id'], $option_name_array );
 				$option_name  = current( array_keys( $option_name_array ) );
 				$setting_name = key( $option_name_array[ $option_name ] );
-				// Review note: Using a custom method to sanitize data in case of arrays (for multi-selects) which under the hood uses sanitize_text_field efficiently for sanitizing data conditionally, please check the method 'sanitize_post_data' above.
-				$raw_value    = isset( $_POST[ $option_name ][ $setting_name ] ) ? self::sanitize_post_data( wp_unslash( $_POST[ $option_name ][ $setting_name ] ) ) : null; // phpcs:ignore.
+
+				$option_name_sanitized  = ! empty( $option_name ) ? sanitize_key( $option_name ) : '';
+				$setting_name_sanitized = ! empty( $setting_name ) ? sanitize_key( $setting_name ) : '';
+
+				if ( ! empty( $option_name_sanitized ) && ! empty( $setting_name_sanitized )
+				&& array_key_exists( $option_name_sanitized, $_POST )
+				&& is_array( $_POST[ $option_name_sanitized ] )
+				&& array_key_exists( $setting_name_sanitized, $_POST[ $option_name_sanitized ] )
+				) {
+					// Review note: Implemented sanitization as requested by wp.org team.
+					$raw_value = self::sanitize_post_data( wp_unslash( $_POST[ $option_name_sanitized ][ $setting_name_sanitized ] ) ); // phpcs:ignore.
+				} else {
+					$raw_value = null;
+				}
 			} else {
-				$option_name  = $option['id'];
+				$option_name  = isset( $option['id'] ) && ! empty( $option['id'] ) ? sanitize_key( $option['id'] ) : '';
 				$setting_name = '';
-				// Review note: Using a custom method to sanitize data in case of arrays (for multi-select fields) which under the hood uses sanitize_text_field efficiently for sanitizing data conditionally, please check the method 'sanitize_post_data' above.
-				$raw_value    = isset( $_POST[ $option['id'] ] ) ? self::sanitize_post_data( wp_unslash( $_POST[ $option['id'] ] ) ) : null; // phpcs:ignore.
+
+				if ( ! empty( $option_name ) && array_key_exists( $option_name, $_POST ) ) {
+					// Review note: Implemented sanitization as requested by wp.org team.
+					$raw_value = self::sanitize_post_data( wp_unslash( $_POST[ $option_name ] ) ); // phpcs:ignore.
+				} else {
+					$raw_value = null;
+				}
 			}
 
 			// Format the value based on option type.
