@@ -3,7 +3,7 @@ Contributors: jetixwp, lushkant
 Requires at least: 6.0
 Requires PHP: 8.0
 Tested up to: 6.9
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 WC requires at least: 7.0
 WC tested up to: 10.3.6
 Tags: shipping, woocommerce, free shipping, product shipping
@@ -33,8 +33,10 @@ You can get help by submitting your issue in the plugin forums.
 2. Product page with progress Bar
 3. Settings page view
 
-
 == Changelog ==
+
+= 1.0.2 =
+* Fix unsanitized array keys used in $_POST access
 
 = 1.0.1 =
 * Fix wp.org review issues
