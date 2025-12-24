@@ -6,11 +6,11 @@ Tested up to: 6.9
 Stable tag: 1.1.0
 WC requires at least: 7.0
 WC tested up to: 10.4.3
-Tags: shipping, woocommerce, free shipping, product shipping
+Tags: shipping, woocommerce, free shipping, woocommerce shipping, product
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Extends default free shipping workflow of WooCommerce to conditionally apply free shipping on Selected Products, Progress Bars, Shipping Counters and more.
+Extends default free shipping workflow of WooCommerce to conditionally apply free shipping on Selected Products and more.
 
 == Description ==
 
