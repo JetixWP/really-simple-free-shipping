@@ -1,6 +1,6 @@
 :root {
-	--jwp__color-background: #edede9;
-	--jwp__color-brand: #588157;
+	--jwp__color-background: #f0f2eb;
+	--jwp__color-brand: #008710;
 	--jwp__color-brand-light: #f1faee;
 }
 
@@ -18,7 +18,7 @@ body.jetixwp_page_rs-free-shipping-settings #wpbody-content > .notice {
 
 .wrap.rs_free_shipping .plugin-header {
 	padding: 20px 0;
-	background-color: #f1faee;
+	background-color: var(--jwp__color-background);
 	border-bottom: 1px solid rgba(0,0,0, 0.1);
 	-webkit-box-shadow: 0px 2px 6px rgba(35, 40, 45, .07);
 	box-shadow: 0px 2px 6px rgba(35, 40, 45, .07);

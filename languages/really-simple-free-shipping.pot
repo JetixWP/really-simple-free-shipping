@@ -2,14 +2,14 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Really Simple Free Shipping 1.0.0\n"
+"Project-Id-Version: Really Simple Free Shipping 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/really-simple-free-shipping\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-29T11:55:18+00:00\n"
+"POT-Creation-Date: 2025-12-24T19:02:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: really-simple-free-shipping\n"
@@ -97,11 +97,11 @@ msgctxt "Menu title"
 msgid "JetixWP"
 msgstr ""
 
-#: includes/Settings/class-register-settings.php:74
+#: includes/Settings/class-register-settings.php:76
 msgid "Really Simple Free Shipping for Woo Settings"
 msgstr ""
 
-#: includes/Settings/class-register-settings.php:75
+#: includes/Settings/class-register-settings.php:77
 msgid "Free Shipping"
 msgstr ""
 
@@ -388,18 +388,18 @@ msgstr ""
 msgid "Amount required for this method to be available. This option is used with \"Selected Products with Minimum Cart Value\" Setting at JetixWP > Free Shipping for Woo."
 msgstr ""
 
-#: really-simple-free-shipping.php:48
-msgid "Free Shipping for WooCommerce is not working because you need to activate the WooCommerce plugin."
+#: really-simple-free-shipping.php:103
+msgid "Really Simple Free Shipping for WooCommerce is not working because you need to activate the WooCommerce plugin."
 msgstr ""
 
-#: really-simple-free-shipping.php:49
+#: really-simple-free-shipping.php:104
 msgid "Activate WooCommerce Now"
 msgstr ""
 
-#: really-simple-free-shipping.php:57
-msgid "Free Shipping for WooCommerce is not working because you need to install the WooCommerce plugin."
+#: really-simple-free-shipping.php:112
+msgid "Really Simple Free Shipping for WooCommerce is not working because you need to install the WooCommerce plugin."
 msgstr ""
 
-#: really-simple-free-shipping.php:58
+#: really-simple-free-shipping.php:113
 msgid "Install WooCommerce Now"
 msgstr ""
