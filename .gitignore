@@ -2,8 +2,6 @@
 .vscode/
 .DS_Store
 node_modules
-/includes/vendor
-/includes/composer.json
 /yarn-error.log
 /build
 /third-party
