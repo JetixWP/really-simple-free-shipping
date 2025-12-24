@@ -2,6 +2,8 @@
 
 # Really Simple Free Shipping for WooCommerce - Setup Documentation
 
+Extends default free shipping workflow of WooCommerce to conditionally apply free shipping on Selected Products, Progress Bars, Shipping Counters and more.
+
 ## 📋 Table of Contents
 
 1. [Overview](#overview)
@@ -18,28 +20,19 @@
 
 **Really Simple Free Shipping for WooCommerce** is a powerful plugin that extends WooCommerce's default free shipping functionality. It allows you to:
 
-- Enable free shipping for specific products or product selections
-- Display visual progress bars and text to customers showing how close they are to qualifying for free shipping
-- Use multiple calculation methods for cart totals (subtotal, total, contents, with/without discounts and taxes)
-- Apply free shipping with or without minimum cart value requirements
-- Optimize performance with built-in caching for large product catalogs
-
-### Key Features
-
-✅ **Selected Products Free Shipping** - Set free shipping for specific products
-✅ **Progress Indicators** - Show customers how close they are to free shipping
-✅ **Flexible Calculations** - Multiple methods to calculate what qualifies for free shipping
-✅ **Performance Optimized** - Caching and optimized database queries
-✅ **AJAX Updates** - Real-time progress updates as cart changes
-✅ **CSRF Protected** - Secure AJAX handlers with nonce verification
-✅ **Easy to Use** - Simple admin interface with clear configuration options
+- ✅ **Selected Products Free Shipping** - Enable free shipping for specific products or product selections
+- ✅ **Progress Indicators** - Display visual progress bars and text to customers showing how close they are to qualifying for free shipping
+- ✅ **Flexible Calculations** - Use multiple calculation methods for cart totals (subtotal, total, contents, with/without discounts and taxes)
+- ✅ **Free Shipping with or Without Minimum Cart Value** - Apply free shipping with or without minimum cart value requirements
+- ✅ **Performance Optimized** - Caching and optimized database queries
+- ✅ **Shipping Counters** - Real-time progress updates as cart changes
+- ✅ **Easy to Use** - Simple admin interface with clear configuration options
 
 ### System Requirements
 
 - WordPress 6.0 or higher
 - PHP 8.0 or higher
 - WooCommerce 7.0 or higher
-- At least 20 MB free disk space
 
 ---
 
@@ -56,7 +49,7 @@
 
 ### Method 2: Manual Installation
 
-1. Download the plugin zip file from [GitHub Releases](https://github.com/jetixwp/really-simple-free-shipping/releases)
+1. Download the plugin zip file from [WordPress.org](https://wordpress.org/plugins/really-simple-free-shipping)
 2. Extract the zip file
 3. Upload the `really-simple-free-shipping` folder via FTP to `/wp-content/plugins/`
 4. Go to **Plugins** in WordPress admin and find "Really Simple Free Shipping for WooCommerce"

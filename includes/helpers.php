@@ -17,12 +17,12 @@ namespace RS_Free_Shipping;
  * @return string|int       File modification time if debugging, otherwise plugin version.
  */
 function get_asset_version( $file_path = '' ) {
-	// If debug mode is enabled and file exists, use file modification time for cache busting
+	// If debug mode is enabled and file exists, use file modification time for cache busting.
 	if ( defined( 'JETIXWP_DEBUG' ) && JETIXWP_DEBUG && ! empty( $file_path ) && file_exists( $file_path ) ) {
 		return filemtime( $file_path );
 	}
 
-	// Otherwise, use plugin version constant
+	// Otherwise, use plugin version constant.
 	return RS_FREE_SHIPPING_VERSION;
 }
 
